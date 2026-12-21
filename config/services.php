@@ -1,7 +1,8 @@
 <?php
 
 return [
-    'openai' => ['key' => env('OPENAI_API_KEY'), 'model' => env('OPENAI_MODEL', 'gpt-4.1-mini')],
+    'inference' => ['advisories_reviewed' => env('ADVISORIES_REVIEWED', false), 'url' => env('INFERENCE_URL'), 'token' => env('INFERENCE_TOKEN')],
+    'weather' => ['url' => env('WEATHER_URL'), 'token' => env('WEATHER_TOKEN')],
 
     /*
     |--------------------------------------------------------------------------

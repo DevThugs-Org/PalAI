@@ -1,12 +1,12 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="csrf-token" content="{{ csrf_token() }}">
-<title>PalAI · Rice field journal</title>
-@viteReactRefresh
-@vite(['resources/css/app.css','resources/js/app.jsx'])
-</head>
-<body><div id="root" data-enabled="{{ config('services.openai.key') ? 'yes' : 'no' }}"></div></body>
-</html>
+@extends('layouts.base')
+@section('content')
+<section class="banner"><small>PALAI</small><h1>{{__('common.welcome')}}</h1></section>
+<nav>
+@guest
+<a href="{{route('login')}}">{{__('auth.login')}}</a>
+<a href="{{route('register')}}">{{__('auth.register')}}</a>
+@else
+<a href="{{route(auth()->user()->role->name.'.dashboard')}}">{{__('common.dashboard')}}</a>
+@endguest
+</nav>
+@endsection
