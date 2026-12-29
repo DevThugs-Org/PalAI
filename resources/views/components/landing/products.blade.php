@@ -1,73 +1,37 @@
-<section id="features" class="scroll-mt-20 pb-14 lg:pb-20">
-    <div class="landing-container">
-        <h2 class="max-w-160 text-[28px] font-bold leading-tight text-ink md:text-[36px]" data-reveal>
-            {{ __('landing.products.title') }}
-        </h2>
-        <p class="mt-2 max-w-160 text-[17px] leading-relaxed text-muted" data-reveal>
-            {{ __('landing.products.lead') }}
-        </p>
-
-        <div class="mt-7 grid gap-5 md:grid-cols-2 lg:gap-6">
-            <article class="landing-preview-card flex h-full flex-col overflow-hidden" data-reveal>
-                <div class="relative h-80 overflow-hidden bg-palai-100 sm:h-90 md:h-85">
-                    <x-landing.picture name="rice-leaf" :alt="__('landing.hero.leaf_alt')" sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, calc(100vw - 2rem)" class="h-full w-full object-cover" />
-                    <span class="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] rounded-full bg-white/95 px-2.5 py-1 text-[13px] font-semibold text-grain-ink ring-1 ring-line">{{ __('landing.sample_short') }}</span>
-                    <div class="absolute bottom-4 right-4">
-                        <x-landing.phone size="md" />
-                    </div>
+@php
+    $photos = ['rice-leaf', 'rice-paddy', 'rice-plants', 'rice-terraces'];
+    $items = __('landing.products.items');
+@endphp
+<section id="features" class="relative z-10 bg-forest text-cream" data-features>
+    <div class="lg:grid lg:grid-cols-2">
+        <div class="landing-container flex flex-col justify-center py-16 lg:mr-0 lg:max-w-none lg:py-24 lg:pl-[max(2rem,calc((100vw-90rem)/2+2rem))] lg:pr-12">
+            <h2 class="max-w-[28ch] text-[1.25rem] font-semibold leading-snug text-cream">{{ __('landing.products.title') }}</h2>
+            <p class="mt-3 max-w-[46ch] text-[1.0625rem] leading-relaxed text-cream/85">{{ __('landing.products.lead') }}</p>
+            <ul class="mt-8 border-b border-cream/20">
+                @foreach ($items as $index => $item)
+                    <li class="border-t border-cream/20">
+                        <button type="button" class="landing-feature landing-head w-full py-4 text-left" data-feature="{{ $index }}" aria-expanded="{{ $index === 0 ? 'true' : 'false' }}">
+                            {{ $item['title'] }}
+                        </button>
+                        <p class="max-w-[46ch] pb-5 text-[1.0625rem] leading-relaxed text-cream {{ $index === 0 ? '' : 'hidden' }}" data-feature-copy="{{ $index }}">{{ $item['text'] }}</p>
+                    </li>
+                @endforeach
+            </ul>
+            <p class="mt-5 text-[0.9375rem] text-cream/80">{{ __('landing.products.hint') }}</p>
+            <div class="mt-6">
+                <x-landing.button href="#showcase" variant="grain" icon="arrow-right">{{ __('landing.products.health_cta') }}</x-landing.button>
+            </div>
+        </div>
+        <div class="relative min-h-[420px] overflow-hidden bg-night lg:min-h-[720px]">
+            @foreach ($photos as $index => $photo)
+                <div class="landing-feature-photo absolute inset-0 {{ $index === 0 ? 'is-active' : '' }}" data-feature-photo="{{ $index }}">
+                    <x-landing.picture :name="$photo" alt="" sizes="(min-width: 1024px) 50vw, 100vw" class="landing-photo h-full w-full object-cover" />
                 </div>
-                <div class="flex flex-1 flex-col p-5 md:p-6">
-                    <p class="text-sm font-semibold text-palai-600">{{ __('landing.products.health_eyebrow') }}</p>
-                    <h3 class="mt-2 text-[22px] font-bold text-ink">{{ __('landing.products.health_title') }}</h3>
-                    <p class="mt-2 leading-relaxed text-body">{{ __('landing.products.health_text') }}</p>
-                    <ul class="mt-4 grid gap-2.5">
-                        @foreach (__('landing.products.health_points') as $index => $point)
-                            <li class="flex items-center gap-3 text-[15px] font-medium text-ink">
-                                <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-palai-100 text-palai-600">
-                                    <x-landing.icon :name="['camera', 'scan', 'info', 'clipboard'][$index]" :size="16" />
-                                </span>
-                                {{ $point }}
-                            </li>
-                        @endforeach
-                    </ul>
-                    <div class="mt-6">
-                        <x-landing.button href="#showcase" class="w-full" icon="arrow-right">{{ __('landing.products.health_cta') }}</x-landing.button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="landing-preview-card flex h-full flex-col overflow-hidden" data-reveal style="--reveal-delay: 80ms">
-                <div class="relative h-80 overflow-hidden bg-palai-800 sm:h-90 md:h-85">
-                    <x-landing.picture name="rice-plants" :alt="__('landing.hero.records_alt')" sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, calc(100vw - 2rem)" class="h-full w-full object-cover" />
-                    <div class="landing-grid-lines pointer-events-none absolute inset-0"></div>
-                    <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                        <polygon points="16,18 84,14 88,82 14,86" fill="rgb(255 255 255 / 0.12)" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 4" vector-effect="non-scaling-stroke" />
-                    </svg>
-                    <span class="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] rounded-full bg-palai-900/75 px-2.5 py-1 text-[13px] font-semibold text-white">{{ __('landing.hero.phone_boundary') }} · {{ __('landing.sample_short') }}</span>
-                    <div class="absolute bottom-4 left-4 rounded-2xl bg-white/95 px-3 py-2 shadow-soft">
-                        <p class="text-[11px] font-semibold uppercase tracking-wide text-muted">{{ __('landing.hero.phone_area') }}</p>
-                        <p class="text-sm font-bold text-ink">1.24 ha · {{ __('landing.hero.phone_verified') }}</p>
-                    </div>
-                </div>
-                <div class="flex flex-1 flex-col p-5 md:p-6">
-                    <p class="text-sm font-semibold text-palai-600">{{ __('landing.products.records_eyebrow') }}</p>
-                    <h3 class="mt-2 text-[22px] font-bold text-ink">{{ __('landing.products.records_title') }}</h3>
-                    <p class="mt-2 leading-relaxed text-body">{{ __('landing.products.records_text') }}</p>
-                    <ul class="mt-4 grid gap-2.5">
-                        @foreach (__('landing.products.records_points') as $index => $point)
-                            <li class="flex items-center gap-3 text-[15px] font-medium text-ink">
-                                <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-palai-100 text-palai-600">
-                                    <x-landing.icon :name="['map', 'calendar', 'receipt', 'cloud-sun'][$index]" :size="16" />
-                                </span>
-                                {{ $point }}
-                            </li>
-                        @endforeach
-                    </ul>
-                    <div class="mt-6">
-                        <x-landing.button href="#showcase" variant="secondary" class="w-full" icon="arrow-right">{{ __('landing.products.records_cta') }}</x-landing.button>
-                    </div>
-                </div>
-            </article>
+            @endforeach
+            <div class="absolute inset-0 bg-night/35" aria-hidden="true"></div>
+            <div class="relative flex h-full items-center justify-center px-5 py-12">
+                <x-landing.phone size="lg" />
+            </div>
         </div>
     </div>
 </section>

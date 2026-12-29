@@ -1,77 +1,78 @@
 @props(['dashboard' => null])
 @php
     $links = [
-        'home' => __('landing.nav.home'),
+        'about' => __('landing.nav.about'),
         'features' => __('landing.nav.features'),
-        'how-it-works' => __('landing.nav.how'),
-        'associations' => __('landing.nav.associations'),
+        'how' => __('landing.nav.how'),
+        'guides' => __('landing.nav.guides'),
+        'field-view' => __('landing.nav.field'),
     ];
+    $startHref = $dashboard ?: route('register');
+    $startLabel = $dashboard ? __('landing.nav.dashboard') : __('landing.nav.start');
 @endphp
-<header data-nav class="landing-nav sticky top-0 z-40 border-b border-line/70 bg-palai-50/90 backdrop-blur transition-[border-color,box-shadow] duration-300">
-    <nav aria-label="{{ __('landing.nav.label') }}" class="landing-container flex h-16 items-center justify-between gap-3">
-        <a href="#home" class="rounded-xl" aria-label="PalAI · {{ __('landing.nav.home') }}">
+<header data-nav data-solid="false" data-menu="false" class="landing-nav fixed inset-x-0 top-0 z-50 transition-[background-color,color] duration-200 ease-field">
+    <div class="mx-auto flex h-18 max-w-360 items-center justify-between gap-4 px-5 md:px-8">
+        <a href="#top" class="flex h-11 items-center" aria-label="PalAI">
             <x-landing.logo />
         </a>
 
-        <ul class="hidden items-center gap-0.5 lg:flex xl:gap-1">
+        <nav class="hidden items-center gap-5 lg:flex xl:gap-8" aria-label="{{ __('landing.nav.label') }}">
             @foreach ($links as $id => $label)
-                <li>
-                    <a href="#{{ $id }}" data-nav-link="{{ $id }}"
-                       class="landing-nav-link relative inline-flex h-10 items-center whitespace-nowrap rounded-xl px-2 text-[0.875rem] font-semibold text-muted transition-colors hover:bg-palai-100 hover:text-palai-800 xl:px-3.5 xl:text-[0.9375rem] after:absolute after:inset-x-2 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-palai-600 after:transition-transform after:duration-300 xl:after:inset-x-3.5">
-                        {{ $label }}
-                    </a>
-                </li>
+                <a href="#{{ $id }}" data-nav-link="{{ $id }}"
+                   class="landing-nav-link flex h-11 items-center whitespace-nowrap text-[15px] font-medium">
+                    {{ $label }}
+                </a>
             @endforeach
-        </ul>
+        </nav>
 
-        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1 md:gap-2">
             <x-landing.language-switcher />
 
-            <div class="hidden items-center gap-2 md:flex">
-                @if ($dashboard)
-                    <x-landing.button :href="$dashboard" size="sm" icon="arrow-right">{{ __('landing.nav.dashboard') }}</x-landing.button>
-                @else
-                    <x-landing.button :href="route('login')" variant="secondary" size="sm">{{ __('landing.nav.sign_in') }}</x-landing.button>
-                    <x-landing.button :href="route('register')" size="sm">{{ __('landing.nav.get_started') }}</x-landing.button>
-                @endif
-            </div>
+            @unless ($dashboard)
+                <a href="{{ route('login') }}" class="landing-login-link hidden h-11 items-center whitespace-nowrap rounded-full px-3 text-[15px] font-semibold underline decoration-transparent decoration-2 underline-offset-8 hover:decoration-grain md:inline-flex">
+                    {{ __('landing.nav.login') }}
+                </a>
+            @endunless
+
+            <span class="hidden sm:block">
+                <x-landing.button :href="$startHref" variant="grain" data-nav-start>{{ $startLabel }}</x-landing.button>
+            </span>
 
             <button type="button" data-menu-toggle aria-controls="landing-mobile-menu" aria-expanded="false"
-                    data-label-open="{{ __('landing.nav.open_menu') }}" data-label-close="{{ __('landing.nav.close_menu') }}"
-                    class="grid size-11 place-items-center rounded-xl text-ink transition hover:bg-palai-100 lg:hidden">
-                <span class="sr-only" data-menu-label>{{ __('landing.nav.open_menu') }}</span>
-                <x-landing.icon name="menu" :size="22" data-menu-icon="open" />
-                <x-landing.icon name="x" :size="22" data-menu-icon="close" class="hidden" />
+                    data-label-open="{{ __('landing.nav.menu') }}" data-label-close="{{ __('landing.nav.close') }}"
+                    class="flex h-11 w-11 items-center justify-center rounded-full lg:hidden"
+                    aria-label="{{ __('landing.nav.menu') }}">
+                <span class="sr-only" data-menu-label>{{ __('landing.nav.menu') }}</span>
+                <x-landing.icon name="menu" :size="24" data-menu-icon="open" />
+                <x-landing.icon name="x" :size="24" data-menu-icon="close" class="hidden" />
             </button>
         </div>
-    </nav>
+    </div>
 
-    <div id="landing-mobile-menu" data-mobile-menu class="landing-mobile-menu border-t border-line bg-palai-50 lg:hidden">
-        <div class="landing-container max-h-[calc(100dvh-4rem)] overflow-y-auto pb-6 pt-3">
-            <ul class="grid gap-1">
-                @foreach ($links as $id => $label)
-                    <li>
-                        <a href="#{{ $id }}" data-nav-link="{{ $id }}"
-                           class="landing-nav-link flex h-12 items-center rounded-xl px-3 text-base font-semibold text-ink transition hover:bg-palai-100">
-                            {{ $label }}
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
+    <div id="landing-mobile-menu" data-mobile-menu data-open="false" class="landing-mobile-menu absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto bg-paper px-5 pb-8 text-forest md:px-8 lg:hidden">
+        <nav class="flex flex-col border-t border-line" aria-label="{{ __('landing.nav.menu') }}">
+            @foreach ($links as $id => $label)
+                <a href="#{{ $id }}" data-nav-link="{{ $id }}"
+                   class="border-b border-line py-4 font-display text-[30px] leading-tight text-forest">
+                    {{ $label }}
+                </a>
+            @endforeach
+        </nav>
 
-            <div class="mt-4 border-t border-line pt-4">
-                <p class="mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-muted">{{ __('landing.nav.language') }}</p>
+        <fieldset class="mt-6">
+            <legend class="text-[14px] font-medium text-moss">{{ __('landing.nav.language') }}</legend>
+            <div class="mt-2">
                 <x-landing.language-switcher variant="list" />
             </div>
+        </fieldset>
 
-            <div class="mt-5 grid gap-2 sm:grid-cols-2">
-                @if ($dashboard)
-                    <x-landing.button :href="$dashboard" icon="arrow-right" class="w-full">{{ __('landing.nav.dashboard') }}</x-landing.button>
-                @else
-                    <x-landing.button :href="route('register')" class="w-full">{{ __('landing.nav.get_started') }}</x-landing.button>
-                    <x-landing.button :href="route('login')" variant="secondary" class="w-full">{{ __('landing.nav.sign_in') }}</x-landing.button>
-                @endif
-            </div>
+        <div class="mt-auto grid gap-3 pt-8 sm:grid-cols-2">
+            @if ($dashboard)
+                <x-landing.button :href="$dashboard" variant="forest" size="lg" class="w-full sm:col-span-2">{{ __('landing.nav.dashboard') }}</x-landing.button>
+            @else
+                <x-landing.button :href="route('login')" variant="outline-dark" size="lg" class="w-full">{{ __('landing.nav.login') }}</x-landing.button>
+                <x-landing.button :href="route('register')" variant="forest" size="lg" class="w-full">{{ __('landing.nav.start') }}</x-landing.button>
+            @endif
         </div>
     </div>
 </header>

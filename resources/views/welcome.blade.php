@@ -5,11 +5,16 @@
 @endsection
 
 @section('content')
-    <x-landing.hero />
-    <x-landing.products />
-    <x-landing.showcase />
-    <x-landing.how />
-    <x-landing.associations />
+    <div class="relative">
+        <x-landing.hero />
+        <x-landing.about />
+    </div>
+    <x-landing.features />
+    <x-landing.season />
+    <x-landing.guidance />
+    <x-landing.guides />
+    <x-landing.field-view />
+    <x-landing.benefits />
     <x-landing.cta />
 @endsection
 

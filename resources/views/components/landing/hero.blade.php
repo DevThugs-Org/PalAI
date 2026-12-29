@@ -1,45 +1,38 @@
 @php
     $dashboard = auth()->check() ? route(auth()->user()->role->name.'.dashboard') : null;
+    $words = preg_split('/\s+/', __('landing.hero.display_title')) ?: [];
 @endphp
-<section id="home" class="scroll-mt-20">
-    <div class="landing-container grid items-center gap-6 pb-10 pt-5 sm:gap-8 sm:pb-12 sm:pt-7 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:gap-10 lg:pb-16 lg:pt-12">
-        <div class="min-w-0">
-            <h1 class="text-[32px] font-extrabold leading-[1.08] tracking-tight text-ink min-[360px]:text-[34px] min-[390px]:text-[38px] md:text-[48px] lg:text-[54px]">
-                {{ __('landing.hero.title') }}
-            </h1>
-            <p class="mt-3 max-w-140 text-[16px] leading-relaxed text-body min-[390px]:text-[17px] md:mt-4 md:text-[19px]">
-                {{ __('landing.hero.lead') }}
-            </p>
-            <div class="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:gap-3">
-                @if ($dashboard)
-                    <x-landing.button :href="$dashboard" size="lg" icon="arrow-right" class="w-full sm:w-auto">{{ __('landing.nav.dashboard') }}</x-landing.button>
-                @else
-                    <x-landing.button :href="route('register')" size="lg" icon="arrow-right" class="w-full sm:w-auto">{{ __('landing.hero.primary') }}</x-landing.button>
-                @endif
-                <x-landing.button href="#features" variant="secondary" size="lg" class="w-full sm:w-auto">{{ __('landing.hero.secondary') }}</x-landing.button>
-            </div>
-            <ul class="mt-5 flex flex-col gap-2.5 text-sm font-medium text-body sm:mt-6 sm:flex-row sm:gap-6">
-                <li class="inline-flex items-center gap-2">
-                    <x-landing.icon name="leaf" :size="18" class="text-palai-600" />
-                    {{ __('landing.hero.point_languages') }}
-                </li>
-                <li class="inline-flex items-center gap-2">
-                    <x-landing.icon name="users" :size="18" class="text-palai-600" />
-                    {{ __('landing.hero.point_associations') }}
-                </li>
-            </ul>
-        </div>
+<section id="top" class="landing-hero" data-hero>
+    <div class="landing-hero-media" data-hero-media>
+        <x-landing.picture name="hero-dawn" alt="" :priority="true" :grade="true" sizes="100vw" class="h-full w-full object-cover object-[58%_50%] lg:object-center" />
+    </div>
+    <div class="absolute inset-0 bg-night/45 lg:bg-night/20" aria-hidden="true"></div>
 
-        <div class="relative h-85 w-full min-[390px]:h-95 sm:h-115 lg:h-140">
-            <figure class="absolute inset-0 overflow-hidden rounded-3xl bg-palai-800 shadow-soft sm:rounded-[28px]">
-                <x-landing.picture name="hero-rice-field" :alt="__('landing.hero.image_alt')" :widths="[640, 720, 800, 1200, 1600]" sizes="(min-width: 1024px) 540px, calc(100vw - 2rem)" :priority="true" class="h-full w-full object-cover object-[center_42%]" />
-                <figcaption class="absolute right-3 top-3 sm:right-4 sm:top-4">
-                    <x-landing.sample-badge>{{ __('landing.photo_note') }}</x-landing.sample-badge>
-                </figcaption>
-                <div class="landing-float absolute bottom-3 left-3 sm:bottom-4 sm:left-4">
-                    <x-landing.phone size="sm" :eager="true" />
-                </div>
-            </figure>
+    <div class="relative mx-auto flex h-full max-w-360 flex-col gap-8 px-5 pt-25 md:px-8 md:pt-34 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12 lg:pb-[max(40px,8vh)] lg:pt-18">
+        <div class="landing-hero-copy" data-hero-copy>
+            <h1 class="max-w-[13ch] text-hero text-cream">
+                <span class="sr-only">{{ __('landing.hero.display_title') }}</span>
+                <span aria-hidden="true">
+                    @foreach ($words as $index => $word)
+                        <span class="landing-hero-word" style="--word-index: {{ $index }}">{{ $word }}</span>@if (! $loop->last) {{ ' ' }}@endif
+                    @endforeach
+                </span>
+            </h1>
+            <p class="mt-5 max-w-[46ch] text-lead text-cream md:mt-7">{{ __('landing.hero.text') }}</p>
+            <div class="mt-6 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-7 md:mt-9">
+                @if ($dashboard)
+                    <x-landing.button :href="$dashboard" variant="grain" size="lg" icon="arrow-right">{{ __('landing.nav.dashboard') }}</x-landing.button>
+                @else
+                    <x-landing.button :href="route('register')" variant="grain" size="lg" icon="arrow-right">{{ __('landing.hero.start') }}</x-landing.button>
+                @endif
+                <a href="#how" class="group/button inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap text-[17px] font-semibold text-cream underline decoration-cream/40 decoration-2 underline-offset-8 hover:decoration-grain">
+                    {{ __('landing.hero.how') }}
+                    <x-landing.icon name="arrow-down" :size="20" class="transition-transform duration-150 ease-field group-hover/button:translate-y-0.5" />
+                </a>
+            </div>
+        </div>
+        <div class="landing-hero-phone flex min-h-0 justify-center lg:justify-end xl:pr-8" data-hero-phone>
+            <x-landing.hero-phone />
         </div>
     </div>
 </section>

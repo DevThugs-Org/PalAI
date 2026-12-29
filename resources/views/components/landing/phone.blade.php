@@ -3,6 +3,7 @@
     $sizes = [
         'sm' => 'w-[140px] text-[10.5px] min-[390px]:w-[148px] sm:w-[158px] sm:text-[11.5px] lg:w-[172px] lg:text-[12px]',
         'md' => 'w-[138px] text-[10.5px] md:w-[150px] md:text-[11px]',
+        'lg' => 'w-[210px] text-[13px] sm:w-[240px] sm:text-[14px] lg:w-[270px]',
     ];
 @endphp
 <div {{ $attributes->merge(['class' => 'landing-phone '.$sizes[$size], 'role' => 'img', 'aria-label' => __('landing.hero.phone_label')]) }}>
