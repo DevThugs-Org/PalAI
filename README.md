@@ -4,7 +4,7 @@ PalAI is a Laravel 12 and Blade application for rice farmers, association office
 
 ## Local setup
 
-Use PHP 8.2+ with GD, PDO MySQL and SQLite, Composer, Node 22.12+ and MySQL 8. Create an empty database named `palai` and grant the application account access. Configure the database and mail settings in `.env`. Use Laravel migrations for the schema. Keep database dumps outside the web root and version control.
+Use PHP 8.4.1 or later with GD, PDO MySQL and SQLite, Composer, Node 22.12+ and MySQL 8. Create an empty database named `palai` and grant the application account access. Configure the database and mail settings in `.env`. Use Laravel migrations for the schema. Keep database dumps outside the web root and version control.
 
 ```sh
 composer install
@@ -20,7 +20,7 @@ php artisan serve
 
 Use the admin command once with your own email. It prompts for a password. For a separate local demo database, `php artisan db:seed --class=DemoSeeder` creates sample accounts and prints random passwords. Run the demo seeder once per database. Never regenerate an existing application key.
 
-Open http://127.0.0.1:8000. In separate terminals run `php artisan queue:work` for photo assessments and `php artisan schedule:work` for subscription expiry. Use `npm run dev` for live asset updates. Set `APP_TIMEZONE` consistently across workers and the web process. New installations default to Asia/Manila in the example environment.
+Open http://127.0.0.1:8000. The public `/` route renders the landing page. Landing styles and scripts are isolated in `resources/css/landing.css` and `resources/js/landing.js`. In separate terminals run `php artisan queue:work` for photo assessments and `php artisan schedule:work` for subscription expiry. Use `npm run dev` for live asset updates. Set `APP_TIMEZONE` consistently across workers and the web process. New installations default to Asia/Manila in the example environment.
 
 ## Project structure
 
@@ -61,6 +61,6 @@ npm run build
 vendor/bin/pint --test
 ```
 
-PHPUnit defaults to in-memory SQLite. The GitHub Actions workflow also runs the suite against a disposable MySQL 8.4 service. Only use disposable test databases because database tests recreate tables.
+PHPUnit defaults to in-memory SQLite. The GitHub Actions workflow uses PHP 8.4 and also runs the suite against a disposable MySQL 8.4 service. Only use disposable test databases because database tests recreate tables.
 
 Before real use, verify the inference and weather endpoints, arrange fluent-speaker and agronomist reviews, and finalize consent, retention and deletion rules. Configure HTTPS, secure cookies, production mail, debug off, monitored queue workers, a minute-by-minute scheduler and alerts for failed jobs and the `/up` health check. Back up MySQL, private files and the application key securely. Rehearse restoration and deployment rollback in staging with representative data before release.
