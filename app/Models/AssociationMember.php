@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Domain\Membership\Enums\MemberPosition;
 use App\Domain\Membership\Enums\MembershipStatus;
 use App\Domain\Membership\Events\MembershipStatusChanged;
+use App\Services\AuditLogService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +18,7 @@ class AssociationMember extends Model
 
     protected $attributes = ['status' => 'pending', 'position' => 'member'];
 
-    protected $casts = ['status' => MembershipStatus::class, 'position' => MemberPosition::class, 'joined_at' => 'datetime'];
+    protected $casts = ['status' => MembershipStatus::class, 'position' => MemberPosition::class, 'joined_at' => 'datetime', 'records_shared_at' => 'datetime'];
 
     public function association()
     {
@@ -38,6 +39,10 @@ class AssociationMember extends Model
             if ($next === MembershipStatus::Active) {
                 abort_if(self::where('user_id', $member->user_id)->where('status', 'active')->exists(), 422);
                 $member->joined_at ??= now();
+            }
+            if ($next !== MembershipStatus::Active && $member->records_shared_at !== null) {
+                $member->records_shared_at = null;
+                app(AuditLogService::class)->record('RecordSharingWithdrawn', $member->id, $actor, ['reason' => 'membership_ended', 'association_id' => $member->association_id, 'purpose' => 'association_records_v1']);
             }
             $member->status = $next;
             $member->save();

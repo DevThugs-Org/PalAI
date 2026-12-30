@@ -5,10 +5,12 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>PalAI · {{__('common.welcome')}}</title>
 @vite(['resources/css/app.css','resources/js/app.js'])
+@stack('styles')
 </head>
-<body>
+<body class="@yield('body-class')">
 <header>
 <a href="{{auth()->check()?route(auth()->user()->role->name.'.dashboard'):url('/')}}"><strong>PalAI</strong></a>
+@yield('header-context')
 <form class="inline" action="{{route('language')}}" method="post">@csrf
 <select aria-label="Language" name="locale" onchange="this.form.submit()">
 @foreach(['en'=>'English','fil'=>'Filipino','ceb'=>'Cebuano'] as $code=>$label)

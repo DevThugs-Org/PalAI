@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureAssociationOfficer;
 use App\Http\Middleware\EnsureRole;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
@@ -14,7 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
         then: function (): void {
             foreach (['farmer', 'association', 'admin'] as $area) {
-                Route::middleware(['web', 'auth', "role:{$area}"])
+                Route::middleware(array_merge(['web', 'auth', "role:{$area}"], $area === 'association' ? [EnsureAssociationOfficer::class] : []))
                     ->prefix($area)
                     ->name("{$area}.")
                     ->group(base_path("routes/{$area}.php"));

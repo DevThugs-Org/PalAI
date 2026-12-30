@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Farmer\DashboardController;
 use App\Http\Controllers\Farmer\ProfileController;
+use App\Http\Controllers\Farmer\RecordSharingController;
 use App\Http\Controllers\Farmer\ReportController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,3 +17,5 @@ Route::post('profile', [ProfileController::class, 'update'])->name('profile.upda
 Route::post('profile/join/{association}', [ProfileController::class, 'join'])->name('profile.join');
 Route::post('profile/leave/{member}', [ProfileController::class, 'leave'])->name('profile.leave');
 Route::redirect('dashboard', '/farmer');
+
+Route::post('profile/sharing/{member}', [RecordSharingController::class, 'update'])->name('profile.sharing');

@@ -8,6 +8,7 @@ use App\Models\Farm;
 use App\Models\FarmActivity;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\AssociationPortalService;
 use App\Services\GeoService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -76,7 +77,7 @@ class FarmingTest extends TestCase
             $m->forceFill(['status' => 'active'])->save();
         }
         $f->submit();
-        $this->actingAs($o)->post("/association/farms/$f->id/review", ['status' => 'verified'])->assertRedirect()->assertSessionHasNoErrors();
+        $this->actingAs($o)->post("/association/farms/$f->id/review", ['status' => 'verified', 'snapshot' => app(AssociationPortalService::class)->farmSnapshot($f)])->assertRedirect()->assertSessionHasNoErrors();
         $this->assertSame('verified', $f->refresh()->status->value);
         $this->withoutVite();
         $this->get('/association/records')->assertOk();

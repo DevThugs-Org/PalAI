@@ -93,6 +93,8 @@ class PlatformTest extends TestCase
         $other = AssociationMember::factory()->create();
         $this->actingAs($officer)->post("/association/members/$other->id", ['status' => 'active'])->assertForbidden();
         $this->post("/association/members/$member->id", ['status' => 'active'])->assertRedirect();
+        $this->actingAs($farmer)->post("/farmer/profile/sharing/$member->id", ['share' => 1])->assertRedirect()->assertSessionHasNoErrors();
+        $this->actingAs($officer);
         $this->get('/association/members')->assertOk();
         $this->get('/association/reports')->assertForbidden();
         $period = ['plan' => 'Annual', 'payment_reference' => 'ABC', 'starts_on' => today()->toDateString(), 'ends_on' => today()->addYear()->toDateString(), 'price_centavos' => 10000];

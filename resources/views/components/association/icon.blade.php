@@ -1,0 +1,27 @@
+@props(['name'])
+@php($paths = [
+    'dashboard' => '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+    'members' => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.6 3-5.5 6.5-5.5s6.1 1.9 6.5 5.500M16 4.800a3.5 3.5 0 0 1 0 6.400M18 14.800c2 .7 3.2 2.5 3.5 5.2"/>',
+    'farms' => '<path d="M3 6.5 9 4l6 2.500L21 4v13.500L15 20l-6-2.500L3 20zM9 4v13.500M15 6.500V20"/>',
+    'records' => '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9.5 12h6M9.5 16h6"/>',
+    'reports' => '<path d="M4 4v16h16M8.5 16v-4M12.5 16V8M16.5 16v-6"/>',
+    'assistance' => '<path d="M12 20.500S4 16 4 9.800A4.3 4.3 0 0 1 12 7.500a4.3 4.3 0 0 1 8 2.300c0 6.2-8 10.7-8 10.700z"/>',
+    'subscription' => '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    'announcements' => '<path d="M4 10v4h3l8 4.500v-13L7 10zM18.5 9.500a4 4 0 0 1 0 5M8 14.5 9.5 20"/>',
+    'pending' => '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/>',
+    'verified' => '<path d="M12 3l7.5 3v5.500c0 4.5-3 7.8-7.5 9.5-4.5-1.7-7.5-5-7.5-9.500V6zM8.7 12l2.3 2.3 4.3-4.6"/>',
+    'area' => '<path d="M4 9V4h5M20 15v5h-5M4 4l6.5 6.500M20 20l-6.5-6.500M15 4h5v5M9 20H4v-5"/>',
+    'lock' => '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    'harvest' => '<path d="M12 21V9M12 9c0-3 1.5-5 0-6.500C10.5 4 12 6 12 9zM12 13c-3 0-5-1.5-5-4.5 3 0 5 1.5 5 4.500zM12 13c3 0 5-1.5 5-4.5-3 0-5 1.5-5 4.500zM12 18c-3 0-5-1.5-5-4.5 3 0 5 1.5 5 4.500zM12 18c3 0 5-1.5 5-4.5-3 0-5 1.5-5 4.500z"/>',
+    'money' => '<path d="M8 20V4h5a4.5 4.5 0 0 1 0 9H8M5 7.500h14M5 10.500h14"/>',
+    'sharing' => '<circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.1-4M8.2 13.200l7.1 4"/>',
+    'alert' => '<path d="M12 4 2.8 19.500h18.400zM12 10v4.500M12 17v.2"/>',
+    'activity' => '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+    'menu' => '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    'arrow' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    'download' => '<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.500M5 20h14"/>',
+    'expand' => '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
+    'print' => '<path d="M7 9V4h10v5M7 17H4v-8h16v8h-3M7 14h10v6H7z"/>',
+    'calendar' => '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>',
+])
+<svg {{ $attributes->class('ap-icon') }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $paths[$name] ?? '' !!}</svg>
