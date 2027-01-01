@@ -4,7 +4,7 @@
 @endphp
 <section id="how" class="landing-season -scroll-mt-18" data-season>
     <div class="landing-season-stage">
-        <div class="absolute inset-x-0 top-16 mx-auto aspect-square w-[min(100vw,46svh)] md:w-[min(86vw,56svh)] lg:inset-y-0 lg:left-auto lg:right-[2vw] lg:my-auto lg:w-[min(58vw,96vh)]">
+        <div class="absolute inset-x-0 top-16 mx-auto aspect-square w-[min(100vw,46svh)] bg-cream md:w-[min(86vw,56svh)] lg:inset-y-0 lg:left-auto lg:right-[2vw] lg:my-auto lg:w-[min(58vw,96vh)]">
             @foreach ($photos as $index => $name)
                 <div data-season-photo="{{ $index }}" @class(['landing-season-photo', 'is-active' => $index === 0])>
                     <x-landing.picture :name="$name" :alt="$stages[$index]['stage']" fit="contain" sizes="(min-width: 1024px) 58vw, 86vw"
@@ -14,9 +14,9 @@
         </div>
 
         <div class="relative mx-auto flex h-full max-w-content flex-col justify-end px-5 pb-6 md:px-8 lg:pb-10 lg:pt-26">
-            <h2 class="hidden max-w-[30ch] text-[19px] font-semibold leading-snug text-forest lg:block lg:text-[20px]">{{ __('landing.season.title') }}</h2>
+            <h2 class="landing-season-kicker hidden max-w-[30ch] text-[19px] font-semibold leading-snug text-forest lg:block lg:text-[20px]">{{ __('landing.season.title') }}</h2>
             <div class="lg:my-auto">
-                <h2 class="mb-3 text-[15px] font-semibold text-moss lg:hidden">{{ __('landing.season.title') }}</h2>
+                <h2 class="landing-season-kicker mb-3 text-[15px] font-semibold text-moss lg:hidden">{{ __('landing.season.title') }}</h2>
                 <ol class="grid max-w-155 lg:max-w-[42vw]">
                     @foreach ($stages as $index => $stage)
                         <li data-season-step="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}"

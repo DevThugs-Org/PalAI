@@ -3,24 +3,13 @@
 @section('title', __('auth.forgot'))
 
 @section('content')
-    <h1>{{ __('auth.forgot') }}</h1>
+    <h1 class="auth-title" tabindex="-1">{{ __('auth.forgot') }}</h1>
     <p class="auth-lead">{{ __('auth.forgot_lead') }}</p>
 
-    <form class="auth-form" method="post" action="{{ route('password.email') }}" data-auth-form>
+    <form class="auth-form" method="post" action="{{ route('password.email') }}" data-auth-form novalidate>
         @csrf
-        <div class="auth-field">
-            <label for="email">{{ __('auth.email') }}</label>
-            <div class="auth-control">
-                <x-auth.icon name="mail" />
-                <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required
-                       @if ($errors->has('email')) aria-invalid="true" aria-describedby="email-error" @endif>
-            </div>
-            @error('email')
-                <p class="auth-error" id="email-error">{{ $message }}</p>
-            @enderror
-        </div>
+        <x-auth.field name="email" :label="__('auth.email')" type="email" inputmode="email" :value="old('email')" autocomplete="email" />
         <button class="auth-submit" type="submit" data-auth-submit data-label="{{ __('auth.send_reset') }}" data-loading="{{ __('auth.sending_reset') }}">
-            <span class="auth-spinner" aria-hidden="true"></span>
             <span data-submit-label>{{ __('auth.send_reset') }}</span>
         </button>
     </form>

@@ -27,18 +27,19 @@
         'disease-tungro' => ['size' => [1200, 896], 'widths' => [360, 640, 800, 1200]],
         'disease-blast' => ['size' => [1200, 896], 'widths' => [360, 640, 800, 1200]],
         'disease-blight' => ['size' => [1200, 896], 'widths' => [360, 640, 800, 1200]],
-        'hero-rice-field' => ['size' => [1600, 1056], 'widths' => [640, 800, 1200, 1600]],
-        'rice-leaf' => ['size' => [1600, 1064], 'widths' => [640, 800, 1200]],
-        'rice-paddy' => ['size' => [1600, 2134], 'widths' => [640, 800, 1200]],
-        'rice-plants' => ['size' => [1600, 900], 'widths' => [640, 800, 1200]],
-        'rice-terraces' => ['size' => [1600, 2132], 'widths' => [640, 800, 1200]],
     ];
+    $publicPath = static function (string $path): string {
+        $url = asset($path);
+        $parsed = parse_url($url);
+
+        return ($parsed['path'] ?? '/'.$path).(isset($parsed['query']) ? '?'.$parsed['query'] : '');
+    };
     $meta = $catalog[$name] ?? ['size' => [1200, 800], 'widths' => [640, 800, 1200]];
     [$width, $height] = $meta['size'];
     $widths = $widths ?? $meta['widths'];
-    $webp = collect($widths)->map(fn ($item) => asset("images/landing/{$name}-{$item}.webp")." {$item}w")->implode(', ');
-    $jpeg = collect($widths)->map(fn ($item) => asset("images/landing/{$name}-{$item}.jpg")." {$item}w")->implode(', ');
-    $fallback = asset('images/landing/'.$name.'-'.$widths[array_key_last($widths)].'.jpg');
+    $webp = collect($widths)->map(fn ($item) => $publicPath("images/landing/{$name}-{$item}.webp")." {$item}w")->implode(', ');
+    $jpeg = collect($widths)->map(fn ($item) => $publicPath("images/landing/{$name}-{$item}.jpg")." {$item}w")->implode(', ');
+    $fallback = $publicPath('images/landing/'.$name.'-'.$widths[array_key_last($widths)].'.jpg');
     $loadNow = $priority || $eager;
     $placeholder = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
     $fitClass = $fit === 'contain' ? 'object-contain' : 'object-cover';
@@ -48,7 +49,7 @@
     @if ($loadNow)
         <source type="image/webp" srcset="{{ $webp }}" sizes="{{ $sizes }}">
         <img src="{{ $fallback }}" srcset="{{ $jpeg }}" sizes="{{ $sizes }}" alt="{{ $alt }}"
-             width="{{ $width }}" height="{{ $height }}" decoding="async"
+             width="{{ $width }}" height="{{ $height }}" decoding="{{ $priority ? 'sync' : 'async' }}"
              @if ($priority) fetchpriority="high" @else fetchpriority="low" @endif
              {{ $attributes->merge(['class' => trim("h-full w-full {$fitClass} {$gradeClass}")]) }}>
     @else
@@ -57,7 +58,7 @@
              width="{{ $width }}" height="{{ $height }}" decoding="async" loading="lazy" fetchpriority="low"
              {{ $attributes->merge(['class' => trim("h-full w-full {$fitClass} {$gradeClass}")]) }}>
         <noscript>
-            <img src="{{ $fallback }}" srcset="{{ $jpeg }}" sizes="{{ $sizes }}" alt="{{ $alt }}"
+            <img src="{{ $fallback }}" alt="{{ $alt }}"
                  width="{{ $width }}" height="{{ $height }}" class="h-full w-full {{ $fitClass }} {{ $gradeClass }}">
         </noscript>
     @endif

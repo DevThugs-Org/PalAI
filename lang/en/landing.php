@@ -3,7 +3,7 @@
 return [
     'meta' => [
         'title' => 'PalAI · Every harvest starts with a leaf',
-        'description' => 'Photograph a rice leaf. PalAI screens it for possible disease, shows practical next steps, and keeps the record with your field.',
+        'description' => 'Photograph a rice leaf. PalAI returns a preliminary result and keeps the record with your farm season.',
     ],
 
     'skip' => 'Skip to content',
@@ -12,7 +12,6 @@ return [
 
     'nav' => [
         'label' => 'Main navigation',
-        'home' => 'Home',
         'about' => 'About',
         'features' => 'Features',
         'how' => 'How it works',
@@ -28,23 +27,21 @@ return [
     ],
 
     'hero' => [
-        'title' => 'Smarter Rice Farming, From Seed to Harvest.',
         'display_title' => 'Every harvest starts with a leaf.',
-        'text' => 'Photograph a rice leaf. PalAI screens it for possible disease, shows you practical next steps, and keeps the record with your field.',
+        'text' => 'Photograph a rice leaf. PalAI returns a preliminary result, such as possibly healthy or possible leaf blast, and keeps the record with your farm season.',
         'start' => 'Get started free',
         'how' => 'See how it works',
         'previewLabel' => 'Animated preview of a sample PalAI leaf screening',
         'analyzing' => 'Checking leaf marks and color…',
-        'image_alt' => 'Green rice paddies in a rural farming landscape',
     ],
 
     'about' => [
         'statement' => 'Problems in a rice field start small, on one leaf or one stem. PalAI helps you notice them, understand them, and remember where they were.',
         'portraitAlt' => 'A rice farmer standing in his field, looking closely at a single leaf',
         'farmerTitle' => 'For the farmer',
-        'farmerText' => 'Basic leaf screening is free. Take a photo, read a preliminary result in your own language, and save what you saw to the right field.',
+        'farmerText' => 'Basic leaf screening is free. Take a photo, read a preliminary result in your own language, and keep it with the matching farm season.',
         'orgTitle' => 'For the people who support them',
-        'orgText' => 'Cooperatives, local governments, irrigators’ associations and commercial farms can review drone surveys beside the observations farmers choose to share.',
+        'orgText' => 'Association officers can review farm records that member farmers submit, beside the membership those farmers choose to join or leave.',
         'note' => 'PalAI screening is a guide, not a diagnosis.',
     ],
 
@@ -54,26 +51,26 @@ return [
         'items' => [
             [
                 'title' => 'Leaf screening',
-                'text' => 'Take or upload a photo of one rice leaf. PalAI screens it for possible Sheath Blight, Tungro, Blast or Bacterial Blight.',
+                'text' => 'Take or upload a photo of one rice leaf. PalAI returns a preliminary result: possibly healthy, possible leaf blast, or uncertain.',
             ],
             [
                 'title' => 'Your fields',
-                'text' => 'Give each field a name, an area, a rice variety, a planting date and a crop stage. Every photo and note has a place to belong.',
+                'text' => 'Record each farm and plot with a name and area, then add the rice variety and planting date for the season. Crop stage and notes belong with field activities.',
             ],
             [
                 'title' => 'Records',
-                'text' => 'Every screening is kept with its photo, field and date. Filter to the ones that still need another look.',
+                'text' => 'Every leaf assessment is kept with its photo, crop season and status. Open a record again when you need another look.',
             ],
             [
-                'title' => 'Follow-ups and notes',
-                'text' => 'A reminder tells you when to recheck a plant and what to photograph. Add your own observations in your own words.',
+                'title' => 'Activities and notes',
+                'text' => 'Record crop activities with the growth stage and your own notes. Return to the same plants, photograph them again, and compare.',
             ],
         ],
     ],
 
     'app' => [
         'previewLabel' => 'Interactive PalAI app preview',
-        'tabs' => ['Scan', 'Fields', 'Records', 'Follow-up'],
+        'tabs' => ['Scan', 'Fields', 'Records', 'Notes'],
         'scanTitle' => 'Check your rice leaves',
         'scanText' => 'Choose a sample photo to screen.',
         'analyze' => 'Analyze photo',
@@ -95,14 +92,14 @@ return [
         'back' => 'Back',
         'recordsTitle' => 'Records',
         'all' => 'All',
-        'followup' => 'Follow-up',
-        'savedStatus' => 'Saved',
+        'followup' => 'Uncertain',
+        'savedStatus' => 'Completed',
         'today' => 'Today',
         'oct' => 'Oct',
         'sep' => 'Sep',
         'aug' => 'Aug',
-        'reminder' => 'Reminder',
-        'recheck' => 'Recheck Riverside Plot',
+        'reminder' => 'Sample activity note',
+        'recheck' => 'Notes from Riverside Plot',
         'recheckSteps' => [
             'Go back to the plants you checked on October 6.',
             'Photograph the sheath and lower stem in morning light.',
@@ -131,12 +128,12 @@ return [
             [
                 'stage' => 'Reproductive',
                 'title' => 'Read what it might be.',
-                'text' => 'PalAI shows a possible disease, the signs to check in the field, and what to do now. Show it to your technician.',
+                'text' => 'PalAI shows a preliminary result. If it is uncertain or looks like leaf blast, ask an agronomist to confirm it.',
             ],
             [
                 'stage' => 'Ripening',
                 'title' => 'Go back and look again.',
-                'text' => 'Follow the reminder, photograph the same plants, and compare. Your notes keep the story together.',
+                'text' => 'Go back to the same plants, photograph them again, and compare. Activity notes keep the story together.',
             ],
             [
                 'stage' => 'Harvested',
@@ -148,8 +145,8 @@ return [
 
     'guidance' => [
         'title' => 'It doesn’t stop at a name.',
-        'text' => 'After a screening, PalAI turns the result into a short list: what to check, what to do now, and what to change for the next planting.',
-        'choose' => 'Choose a sample result',
+        'text' => 'PalAI currently returns possibly healthy, possible leaf blast, or uncertain. The cards below are field-guide notes for common rice diseases, not extra classifier labels.',
+        'choose' => 'Choose a disease to review',
         'cause' => 'Cause',
         'part' => 'Affected part',
         'when' => 'When it spreads',
@@ -168,7 +165,7 @@ return [
     'diseases' => [
         'sheath' => [
             'name' => 'Sheath Blight',
-            'title' => 'Possible Sheath Blight',
+            'title' => 'Sheath Blight',
             'label' => 'Disease of the sheath that wraps the rice stem.',
             'cause' => 'Fungus (Rhizoctonia solani)',
             'part' => 'Sheath and lower stem',
@@ -184,7 +181,7 @@ return [
         ],
         'tungro' => [
             'name' => 'Tungro',
-            'title' => 'Possible Tungro',
+            'title' => 'Tungro',
             'label' => 'Disease linked to yellowing and stunting of rice.',
             'cause' => 'Virus carried by the green leafhopper',
             'part' => 'Whole plant',
@@ -202,7 +199,7 @@ return [
         ],
         'blast' => [
             'name' => 'Blast',
-            'title' => 'Possible Blast',
+            'title' => 'Blast',
             'label' => 'Disease that can show as spots on the leaf.',
             'cause' => 'Fungus (Pyricularia oryzae)',
             'part' => 'Leaf, panicle neck and panicle',
@@ -218,7 +215,7 @@ return [
         ],
         'blight' => [
             'name' => 'Bacterial Blight',
-            'title' => 'Possible Bacterial Blight',
+            'title' => 'Bacterial Blight',
             'label' => 'Disease linked to yellowing and wilting of leaves.',
             'cause' => 'Bacterium (Xanthomonas oryzae)',
             'part' => 'Leaf edges and tips',
@@ -236,7 +233,7 @@ return [
 
     'guides' => [
         'title' => 'Guidance you can open, read and check.',
-        'text' => 'PalAI’s next steps are adapted from Department of Agriculture guides. The full documents are there to read, page by page.',
+        'text' => 'The titles below are Department of Agriculture guides, shown as published. In the app, an assessment currently asks you to consult an agronomist.',
         'languageNote' => 'Guide titles are shown as published.',
         'items' => [
             ['title' => 'Giya sa Pagdumala sa Humayan'],
@@ -262,10 +259,10 @@ return [
 
     'field' => [
         'title' => 'From a single leaf to the entire field.',
-        'text' => 'Participating organizations can lay drone survey layers beside the leaf records farmers choose to share, and see where to walk first.',
-        'boardLabel' => 'Interactive drone field insights preview',
-        'board' => 'Drone Field Insights',
-        'survey' => 'Demo Survey 001 · Oct 5, 2026',
+        'text' => 'This sample map shows how a field view could sit beside leaf records. PalAI currently stores farm, plot and assessment records. It does not fly drones or run aerial surveys.',
+        'boardLabel' => 'Interactive sample field map preview',
+        'board' => 'Sample field map',
+        'survey' => 'Sample map 001 · Oct 5, 2026',
         'layers' => ['Aerial', 'Multispectral', 'Priorities'],
         'layerLabel' => 'Survey layer',
         'boundaries' => 'Field boundaries',
@@ -294,7 +291,7 @@ return [
                 'action' => 'Check water level and plant color during the next visit.',
             ],
         ],
-        'note' => 'A mobile scan does not trigger a drone flight. Drone surveys are a separate service arranged by participating organizations, and aerial patterns do not confirm a disease.',
+        'note' => 'This board is sample data for illustration. PalAI does not operate drones, and aerial patterns would not confirm a disease.',
         'imageAlt' => 'Illustrative aerial view of rice paddies beside an irrigation canal',
     ],
 
@@ -304,11 +301,11 @@ return [
         'items' => [
             [
                 'title' => 'You know where to look first.',
-                'text' => 'Records marked for follow-up rise above the rest, so a walk through the field starts in the right place.',
+                'text' => 'Assessment records stay with the crop season, so a walk through the field can start from the latest photo and notes.',
             ],
             [
                 'title' => 'You act with a reason.',
-                'text' => 'Before fertilizing, irrigating or spraying, you have the signs and the guide’s advice in front of you.',
+                'text' => 'Before treating a plant, you can show the photo and the preliminary result to your agricultural technician.',
             ],
             [
                 'title' => 'You have something to show.',
@@ -316,7 +313,7 @@ return [
             ],
             [
                 'title' => 'You keep control of your records.',
-                'text' => 'You choose which field records are shared with an organization, and you can stop sharing.',
+                'text' => 'You can join or leave an association from your profile. Submitted farm records can then be reviewed by association officers.',
             ],
         ],
     ],
@@ -325,17 +322,10 @@ return [
         'title' => 'Your field is ready. Start with one leaf.',
         'text' => 'Basic screening is free for farmers.',
         'start' => 'Create a free account',
-        'demo' => 'Open the live demo',
+        'demo' => 'Log in',
     ],
 
     'footer' => [
-        'explore' => 'Explore',
-        'guides' => 'Guides',
-        'account' => 'Account',
-        'help' => 'Contact and help',
-        'helpText' => 'Worried about a result? Show the photo and your notes to your Municipal Agriculture Office or agricultural technician.',
-        'demo' => 'PalAI live demo',
-        'note' => 'Prototype. Imagery is illustrative, and all survey, field and farmer data are fictional. PalAI screening is a guide, not a diagnosis.',
         'top' => 'Back to top',
     ],
 ];

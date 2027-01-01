@@ -7,6 +7,28 @@ const heroCopy = document.querySelector('[data-hero-copy]');
 const heroPhone = document.querySelector('[data-hero-phone]');
 const ctaPhoto = document.querySelector('.landing-cta-photo');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GLIDE = { stiffness: 130, damping: 30, mass: 0.35 };
+
+function createGlide(initial = 0) {
+    return { value: initial, velocity: 0, target: initial };
+}
+
+function stepGlide(glide, dt) {
+    const steps = Math.max(1, Math.ceil(dt / (1 / 120)));
+    const h = dt / steps;
+    for (let i = 0; i < steps; i += 1) {
+        const force = -GLIDE.stiffness * (glide.value - glide.target);
+        const damp = -GLIDE.damping * glide.velocity;
+        glide.velocity += ((force + damp) / GLIDE.mass) * h;
+        glide.value += glide.velocity * h;
+    }
+    if (Math.abs(glide.value - glide.target) < 0.0004 && Math.abs(glide.velocity) < 0.0004) {
+        glide.value = glide.target;
+        glide.velocity = 0;
+        return false;
+    }
+    return true;
+}
 const copyNode = document.getElementById('landing-copy');
 const copy = copyNode ? JSON.parse(copyNode.textContent) : {};
 
@@ -109,15 +131,86 @@ function updateCtaMotion() {
     ctaPhoto.style.setProperty('--cta-scale', String(1.14 - progress * 0.14));
 }
 
-function updateBowl() {
-    const bowl = document.querySelector('[data-bowl]');
+const bowlGlide = createGlide(0);
+const seasonGlide = createGlide(0);
+let motionTick = 0;
+let lastMotionTime = 0;
+
+function bowlTarget() {
     const section = document.querySelector('[data-benefits]');
-    if (!bowl || !section || reduceMotion) {
-        return;
+    if (!section) {
+        return 0;
     }
     const rect = section.getBoundingClientRect();
-    const progress = Math.min(1, Math.max(0, 1 - (rect.top + rect.height) / (window.innerHeight + rect.height)));
-    bowl.style.setProperty('--bowl-rotate', `${-8 + progress * 16}deg`);
+    return Math.min(1, Math.max(0, 1 - (rect.top + rect.height) / (window.innerHeight + rect.height)));
+}
+
+let seasonPinned = null;
+
+function seasonIsPinned() {
+    if (!seasonSection) {
+        return false;
+    }
+    if (seasonPinned === null) {
+        seasonPinned = window.getComputedStyle(seasonSection).height !== 'auto' && !document.documentElement.classList.contains('no-js');
+    }
+    return seasonPinned;
+}
+
+function seasonTarget() {
+    if (!seasonSection || seasonSteps.length === 0) {
+        return 0;
+    }
+    if (!seasonIsPinned()) {
+        return 0;
+    }
+    const top = seasonSection.getBoundingClientRect().top + window.scrollY;
+    const range = Math.max(1, seasonSection.offsetHeight - window.innerHeight);
+    return Math.min(1, Math.max(0, (window.scrollY - top) / range));
+}
+
+function applyBowl(progress) {
+    const bowl = document.querySelector('[data-bowl]');
+    if (!bowl || reduceMotion) {
+        return;
+    }
+    const clamped = Math.min(1, Math.max(0, progress));
+    bowl.style.setProperty('--bowl-rotate', `${-8 + clamped * 16}deg`);
+}
+
+function updateBowl() {
+    if (reduceMotion) {
+        return;
+    }
+    bowlGlide.target = bowlTarget();
+    if (!motionTick) {
+        bowlGlide.value = bowlGlide.target;
+        bowlGlide.velocity = 0;
+    }
+    applyBowl(bowlGlide.value);
+}
+
+function startMotion() {
+    if (reduceMotion || motionTick) {
+        return;
+    }
+    lastMotionTime = performance.now();
+    const tick = (now) => {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastMotionTime) / 1000));
+        lastMotionTime = now;
+        seasonGlide.target = seasonTarget();
+        bowlGlide.target = bowlTarget();
+        const seasonMoving = stepGlide(seasonGlide, dt);
+        const bowlMoving = stepGlide(bowlGlide, dt);
+        updateSeason();
+        applyBowl(bowlGlide.value);
+        if (seasonMoving || bowlMoving) {
+            motionTick = window.requestAnimationFrame(tick);
+        } else {
+            motionTick = 0;
+        }
+    };
+    motionTick = window.requestAnimationFrame(tick);
 }
 
 function updateShowcase() {
@@ -192,20 +285,23 @@ function setSeason(index, progress = index / Math.max(1, seasonSteps.length - 1)
     const last = Math.max(1, seasonSteps.length - 1);
     const position = progress * last;
     seasonSteps.forEach((step) => {
-        const active = Number(step.dataset.seasonStep) === index;
+        const stepIndex = Number(step.dataset.seasonStep);
+        const active = stepIndex === index;
         step.classList.toggle('is-active', active);
+        step.classList.toggle('is-before', stepIndex < index);
         step.setAttribute('aria-hidden', active ? 'false' : 'true');
     });
     seasonPhotos.forEach((photo) => {
         const photoIndex = Number(photo.dataset.seasonPhoto);
         const distance = position - photoIndex;
         const opacity = distance < -0.6 || distance > 0.6 ? 0 : distance < -0.4 ? (distance + 0.6) / 0.2 : distance > 0.4 ? (0.6 - distance) / 0.2 : 1;
+        const image = photo.querySelector('.landing-cutout') || photo;
         photo.classList.toggle('is-active', opacity > 0.05);
-        photo.style.opacity = String(Math.max(0, Math.min(1, opacity)));
+        image.style.setProperty('--stage-opacity', String(Math.max(0, Math.min(1, opacity))));
         if (!reduceMotion) {
-            photo.style.setProperty('--stage-rotate', `${distance * -18}deg`);
-            photo.style.setProperty('--stage-scale', String(1 + Math.max(-0.2, Math.min(0.16, -distance * 0.2))));
-            photo.style.setProperty('--stage-y', `${distance * -12}%`);
+            image.style.setProperty('--stage-rotate', `${distance * -18}deg`);
+            image.style.setProperty('--stage-scale', String(1 + Math.max(-0.2, Math.min(0.16, distance * 0.2))));
+            image.style.setProperty('--stage-y', `${distance * -12}%`);
         }
     });
     seasonSection?.style.setProperty('--season-progress', String(progress));
@@ -228,12 +324,14 @@ function updateSeason() {
     if (!seasonSection || seasonSteps.length === 0) {
         return;
     }
-    if (window.getComputedStyle(seasonSection).height === 'auto' || document.documentElement.classList.contains('no-js')) {
+    if (!seasonIsPinned()) {
         return;
     }
     const top = seasonSection.getBoundingClientRect().top + window.scrollY;
     const range = Math.max(1, seasonSection.offsetHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, (window.scrollY - top) / range));
+    const raw = Math.min(1, Math.max(0, (window.scrollY - top) / range));
+    seasonGlide.target = raw;
+    const progress = reduceMotion ? raw : seasonGlide.value;
     const index = Math.max(0, Math.min(seasonSteps.length - 1, Math.round(progress * (seasonSteps.length - 1))));
     setSeason(index, progress);
 }
@@ -283,21 +381,6 @@ if (!('IntersectionObserver' in window)) {
         });
     }, { rootMargin: '240px 0px' });
     deferredPictures.forEach((picture) => imageObserver.observe(picture));
-}
-
-const revealItems = document.querySelectorAll('[data-reveal]');
-if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
-} else {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.08, rootMargin: '0px 0px -2% 0px' });
-    revealItems.forEach((item) => observer.observe(item));
 }
 
 function setHeroPhase(root, phase) {
@@ -374,14 +457,14 @@ function renderRecords(phone) {
     list.innerHTML = records
         .filter((record) => filter === 'all' || record.status === filter)
         .map((record) => {
-            const disease = copy.diseases[record.code];
+            const result = copy.results[record.code];
             const when = record.day == null ? copy.app.today : `${copy.app.oct} ${record.day}`;
             const status = record.status === 'followup' ? copy.app.followup : copy.app.savedStatus;
             const tone = record.status === 'followup' ? 'text-husk' : 'text-leaf';
             return `<li class="flex gap-3 py-3" data-record-status="${record.status}">
                 <img src="${copy.images[record.code]}" alt="" class="h-16 w-16 shrink-0 rounded-xl object-cover">
                 <div class="min-w-0">
-                    <p class="text-[14px] font-bold leading-snug text-forest">${disease.title}</p>
+                    <p class="text-[14px] font-bold leading-snug text-forest">${result.title}</p>
                     <p class="mt-0.5 text-[12px] text-moss">${record.field}, ${when}</p>
                     <p class="mt-1 text-[12px] font-semibold ${tone}">${status}</p>
                 </div>
@@ -392,12 +475,12 @@ function renderRecords(phone) {
 
 document.querySelectorAll('[data-app-phone]').forEach((phone) => {
     phone._records = [
-        { id: 'r1', code: 'sheath', field: 'Riverside Plot', day: 6, status: 'followup' },
-        { id: 'r2', code: 'tungro', field: 'North Plot', day: 5, status: 'followup' },
-        { id: 'r3', code: 'blast', field: 'Riverside Plot', day: 4, status: 'saved' },
+        { id: 'r1', code: 'leaf_blast', field: 'Riverside Plot', day: 6, status: 'saved' },
+        { id: 'r2', code: 'uncertain', field: 'North Plot', day: 5, status: 'followup' },
+        { id: 'r3', code: 'healthy', field: 'Riverside Plot', day: 4, status: 'saved' },
     ];
     phone._filter = 'all';
-    phone._scan = { step: 'pick', code: 'sheath', saved: false };
+    phone._scan = { step: 'pick', code: 'blast', saved: false };
 
     phone.querySelectorAll('[data-app-tab]').forEach((button) => {
         button.addEventListener('click', () => setAppTab(phone, Number(button.dataset.appTab)));
@@ -418,9 +501,9 @@ document.querySelectorAll('[data-app-phone]').forEach((phone) => {
         phone.querySelector('[data-scan-actions="result"]').hidden = step !== 'result';
         scanLine.hidden = step !== 'analyzing' || reduceMotion;
         if (step === 'result') {
-            const disease = copy.diseases[phone._scan.code];
-            phone.querySelector('[data-scan-title]').textContent = disease.title;
-            phone.querySelector('[data-scan-signs]').innerHTML = disease.signs
+            const result = copy.results[copy.scanResults[phone._scan.code] || 'uncertain'];
+            phone.querySelector('[data-scan-title]').textContent = result.title;
+            phone.querySelector('[data-scan-signs]').innerHTML = result.signs
                 .map((sign) => `<li class="border-l-2 border-grain pl-2.5">${sign}</li>`)
                 .join('');
             phone.querySelector('[data-scan-save]').hidden = phone._scan.saved;
@@ -451,7 +534,7 @@ document.querySelectorAll('[data-app-phone]').forEach((phone) => {
     phone.querySelector('[data-scan-save]')?.addEventListener('click', () => {
         phone._records.unshift({
             id: `new-${phone._records.length}`,
-            code: phone._scan.code,
+            code: copy.scanResults[phone._scan.code] || 'uncertain',
             field: 'Riverside Plot',
             day: null,
             status: 'saved',
@@ -692,13 +775,16 @@ function onScrollFrame() {
         setScrolled();
         updateActiveNav();
         updateHeroMotion();
-        updateParallax();
         updateAboutWords();
-        updateCtaMotion();
-        updateBowl();
-        updateShowcase();
-        updateFeatures();
-        updateSeason();
+        if (window.scrollY > 80) {
+            updateParallax();
+            updateCtaMotion();
+            updateBowl();
+            updateShowcase();
+            updateFeatures();
+            updateSeason();
+            startMotion();
+        }
     });
 }
 
@@ -734,15 +820,10 @@ document.addEventListener('keydown', (event) => {
 window.requestAnimationFrame(() => {
     updateActiveNav();
     updateHeroMotion();
-    updateParallax();
     updateAboutWords();
-    updateCtaMotion();
-    updateBowl();
-    updateShowcase();
-    updateFeatures();
-    updateSeason();
 });
 window.addEventListener('resize', () => {
+    seasonPinned = null;
     updateActiveNav();
     updateFeatures();
     updateSeason();

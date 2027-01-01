@@ -4,13 +4,18 @@
     $icons = ['scan-line', 'sprout', 'clipboard', 'bell'];
     $codes = ['sheath', 'tungro', 'blast', 'blight'];
     $fields = [
-        ['name' => 'Riverside Plot', 'place' => 'Telaje, Tandag City', 'area' => '1.2', 'variety' => 'NSIC Rc 222', 'month' => 'sep', 'day' => 8, 'stage' => 1, 'photo' => 'paddy'],
-        ['name' => 'North Plot', 'place' => 'Mabua, Tandag City', 'area' => '0.8', 'variety' => 'NSIC Rc 160', 'month' => 'aug', 'day' => 10, 'stage' => 2, 'photo' => 'aerial'],
+        ['name' => 'Riverside Plot', 'place' => 'Telaje, Tandag City', 'area' => '1.2', 'variety' => 'NSIC Rc 222', 'month' => 'sep', 'day' => 8, 'stage' => 'Tillering', 'photo' => 'paddy'],
+        ['name' => 'North Plot', 'place' => 'Mabua, Tandag City', 'area' => '0.8', 'variety' => 'NSIC Rc 160', 'month' => 'aug', 'day' => 10, 'stage' => 'Heading', 'photo' => 'aerial'],
     ];
     $seed = [
-        ['id' => 'r1', 'code' => 'sheath', 'field' => 'Riverside Plot', 'day' => 6, 'status' => 'followup'],
-        ['id' => 'r2', 'code' => 'tungro', 'field' => 'North Plot', 'day' => 5, 'status' => 'followup'],
-        ['id' => 'r3', 'code' => 'blast', 'field' => 'Riverside Plot', 'day' => 4, 'status' => 'saved'],
+        ['id' => 'r1', 'code' => 'leaf_blast', 'photo' => 'disease-blast-360.webp', 'field' => 'Riverside Plot', 'day' => 6, 'status' => 'saved'],
+        ['id' => 'r2', 'code' => 'uncertain', 'photo' => 'disease-tungro-360.webp', 'field' => 'North Plot', 'day' => 5, 'status' => 'followup'],
+        ['id' => 'r3', 'code' => 'healthy', 'photo' => 'leaf-in-hand-640.webp', 'field' => 'Riverside Plot', 'day' => 4, 'status' => 'saved'],
+    ];
+    $resultTitles = [
+        'healthy' => __('health.healthy'),
+        'leaf_blast' => __('health.leaf_blast'),
+        'uncertain' => __('health.uncertain'),
     ];
 @endphp
 <x-landing.phone-frame :label="__('landing.app.previewLabel')" {{ $attributes->class('h-[620px]') }} data-app-phone data-tab="{{ $tab }}">
@@ -30,7 +35,7 @@
             </div>
             <div data-scan-step="review" hidden>
                 <div class="relative overflow-hidden rounded-2xl bg-forest">
-                    <img data-scan-photo src="{{ asset('images/landing/disease-sheath-800.jpg') }}" alt="" class="aspect-4/3 w-full object-cover">
+                    <img data-scan-photo src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" class="aspect-4/3 w-full object-cover">
                     <div class="landing-app-scan-line absolute inset-x-0 top-0 h-0.5 bg-grain" data-scan-line hidden></div>
                 </div>
                 <div class="mt-4 grid gap-2" data-scan-actions="review">
@@ -41,7 +46,7 @@
                     <p class="mt-4 text-[17px] font-bold text-forest" data-scan-analyzing hidden>{{ __('landing.app.analyzing') }}</p>
                     <div class="mt-3" data-scan-result hidden>
                         <p class="text-[13px] font-semibold text-husk">{{ __('landing.app.result') }}</p>
-                        <p class="mt-0.5 text-[20px] font-bold leading-tight text-forest" data-scan-title>{{ __('landing.diseases.sheath.title') }}</p>
+                        <p class="mt-0.5 text-[20px] font-bold leading-tight text-forest" data-scan-title>{{ __('health.leaf_blast') }}</p>
                         <p class="mt-3 text-[13px] font-semibold text-moss">{{ __('landing.app.signs') }}</p>
                         <ul class="mt-1 space-y-1.5 text-[14px] leading-snug" data-scan-signs></ul>
                         <p class="mt-3 text-[13px] leading-snug text-moss">{{ __('landing.app.confirm') }}</p>
@@ -72,7 +77,7 @@
                                 <span class="mt-2 flex items-center justify-between gap-2">
                                     <span>
                                         <span class="block text-[16px] font-bold text-forest">{{ $field['name'] }}</span>
-                                        <span class="block text-[13px] text-moss">{{ $field['area'] }} {{ __('landing.app.hectares') }}, {{ __('landing.season.stages.'.$field['stage'].'.stage') }}</span>
+                                        <span class="block text-[13px] text-moss">{{ $field['area'] }} {{ __('landing.app.hectares') }}, {{ __('farming.'.$field['stage']) }}</span>
                                     </span>
                                     <x-landing.icon name="chevron-right" :size="20" class="text-leaf" />
                                 </span>
@@ -94,7 +99,7 @@
                         <div class="flex justify-between gap-3 py-2.5 text-[14px]"><dt class="text-moss">{{ __('landing.app.area') }}</dt><dd class="text-right font-semibold">{{ $field['area'] }} {{ __('landing.app.hectares') }}</dd></div>
                         <div class="flex justify-between gap-3 py-2.5 text-[14px]"><dt class="text-moss">{{ __('landing.app.variety') }}</dt><dd class="text-right font-semibold">{{ $field['variety'] }}</dd></div>
                         <div class="flex justify-between gap-3 py-2.5 text-[14px]"><dt class="text-moss">{{ __('landing.app.planted') }}</dt><dd class="text-right font-semibold">{{ __('landing.app.'.$field['month']) }} {{ $field['day'] }}, 2026</dd></div>
-                        <div class="flex justify-between gap-3 py-2.5 text-[14px]"><dt class="text-moss">{{ __('landing.app.stage') }}</dt><dd class="text-right font-semibold">{{ __('landing.season.stages.'.$field['stage'].'.stage') }}</dd></div>
+                        <div class="flex justify-between gap-3 py-2.5 text-[14px]"><dt class="text-moss">{{ __('landing.app.stage') }}</dt><dd class="text-right font-semibold">{{ __('farming.'.$field['stage']) }}</dd></div>
                     </dl>
                 </div>
             @endforeach
@@ -113,9 +118,9 @@
             <ul class="mt-3 divide-y divide-line" data-records>
                 @foreach ($seed as $record)
                     <li class="flex gap-3 py-3" data-record-status="{{ $record['status'] }}">
-                        <img src="{{ asset('images/landing/disease-'.$record['code'].'-360.jpg') }}" alt="" class="h-16 w-16 shrink-0 rounded-xl object-cover">
+                        <img src="/images/landing/{{ $record['photo'] }}" alt="" width="64" height="64" loading="lazy" decoding="async" class="h-16 w-16 shrink-0 rounded-xl object-cover">
                         <div class="min-w-0">
-                            <p class="text-[14px] font-bold leading-snug text-forest">{{ __('landing.diseases.'.$record['code'].'.title') }}</p>
+                            <p class="text-[14px] font-bold leading-snug text-forest">{{ $resultTitles[$record['code']] }}</p>
                             <p class="mt-0.5 text-[12px] text-moss">{{ $record['field'] }}, {{ __('landing.app.oct') }} {{ $record['day'] }}</p>
                             <p class="mt-1 text-[12px] font-semibold {{ $record['status'] === 'followup' ? 'text-husk' : 'text-leaf' }}">
                                 {{ $record['status'] === 'followup' ? __('landing.app.followup') : __('landing.app.savedStatus') }}

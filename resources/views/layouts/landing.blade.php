@@ -15,15 +15,18 @@
     <link rel="canonical" href="{{ url('/') }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}">
 
-    <link rel="preload" href="{{ asset('fonts/inter-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ asset('fonts/inter-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ asset('fonts/inter-latin-700-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ asset('fonts/inter-latin-800-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ asset('fonts/gloock-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-          href="{{ asset('images/landing/hero-dawn-800.webp') }}"
-          imagesrcset="{{ asset('images/landing/hero-dawn-640.webp') }} 640w, {{ asset('images/landing/hero-dawn-800.webp') }} 800w, {{ asset('images/landing/hero-dawn-1200.webp') }} 1200w, {{ asset('images/landing/hero-dawn-1376.webp') }} 1376w"
+          href="/images/landing/hero-dawn-800.webp"
+          imagesrcset="/images/landing/hero-dawn-640.webp 640w, /images/landing/hero-dawn-800.webp 800w, /images/landing/hero-dawn-1200.webp 1200w, /images/landing/hero-dawn-1376.webp 1376w"
           imagesizes="100vw">
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 1023px)"
+          href="/images/landing/disease-blast-640.webp"
+          imagesrcset="/images/landing/disease-blast-360.webp 360w, /images/landing/disease-blast-640.webp 640w, /images/landing/disease-blast-800.webp 800w, /images/landing/disease-blast-1200.webp 1200w"
+          imagesizes="300px">
 
     <script>document.documentElement.classList.replace('no-js', 'js');</script>
     @vite(['resources/css/landing.css', 'resources/js/landing.js'])
@@ -71,6 +74,26 @@
             'photoAlt' => __('landing.guidance.photoAlt'),
         ],
         'diseases' => __('landing.diseases'),
+        'results' => [
+            'healthy' => [
+                'title' => __('health.healthy'),
+                'signs' => [__('advisories.v1.healthy')],
+            ],
+            'leaf_blast' => [
+                'title' => __('health.leaf_blast'),
+                'signs' => __('landing.diseases.blast.signs'),
+            ],
+            'uncertain' => [
+                'title' => __('health.uncertain'),
+                'signs' => [__('health.consult')],
+            ],
+        ],
+        'scanResults' => [
+            'sheath' => 'healthy',
+            'tungro' => 'uncertain',
+            'blast' => 'leaf_blast',
+            'blight' => 'healthy',
+        ],
         'seasonStages' => collect(__('landing.season.stages'))->pluck('stage')->values(),
         'field' => [
             'areas' => __('landing.field.areas'),
@@ -85,12 +108,15 @@
             'marked' => __('landing.field.marked'),
         ],
         'images' => [
-            'sheath' => asset('images/landing/disease-sheath-800.jpg'),
-            'tungro' => asset('images/landing/disease-tungro-800.jpg'),
-            'blast' => asset('images/landing/disease-blast-800.jpg'),
-            'blight' => asset('images/landing/disease-blight-800.jpg'),
-            'paddy' => asset('images/landing/paddy-800.jpg'),
-            'aerial' => asset('images/landing/aerial-800.jpg'),
+            'sheath' => '/images/landing/disease-sheath-800.webp',
+            'tungro' => '/images/landing/disease-tungro-800.webp',
+            'blast' => '/images/landing/disease-blast-800.webp',
+            'blight' => '/images/landing/disease-blight-800.webp',
+            'healthy' => '/images/landing/leaf-in-hand-640.webp',
+            'leaf_blast' => '/images/landing/disease-blast-800.webp',
+            'uncertain' => '/images/landing/disease-tungro-800.webp',
+            'paddy' => '/images/landing/paddy-800.webp',
+            'aerial' => '/images/landing/aerial-800.webp',
         ],
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
 </body>

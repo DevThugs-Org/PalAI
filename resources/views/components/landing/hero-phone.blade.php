@@ -1,11 +1,11 @@
 @php
-    $disease = __('landing.diseases.sheath');
+    $disease = __('landing.diseases.blast');
 @endphp
 <div data-hero-phone-loop>
     <x-landing.phone-frame :label="__('landing.hero.previewLabel')" class="h-154 lg:h-[min(616px,calc(100vh-140px))]">
         <div class="flex min-h-0 flex-1 flex-col px-3">
             <div class="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-forest">
-                <x-landing.picture name="disease-sheath" alt="" :eager="true" sizes="300px" class="absolute inset-0 h-full w-full object-cover object-[50%_60%]" />
+                <x-landing.picture name="disease-blast" alt="" :priority="true" sizes="300px" class="absolute inset-0 h-full w-full object-cover object-[50%_60%]" />
                 <div class="pointer-events-none absolute inset-0" data-hero-scan hidden>
                     <div class="landing-scan-line h-0.5 bg-grain"></div>
                 </div>
@@ -17,7 +17,7 @@
                 </div>
                 <div data-hero-phase="1" hidden>
                     <p class="text-[13px] font-semibold text-husk">{{ __('landing.app.result') }}</p>
-                    <p class="mt-0.5 text-[22px] font-bold leading-tight text-forest">{{ $disease['title'] }}</p>
+                    <p class="mt-0.5 text-[22px] font-bold leading-tight text-forest">{{ __('health.leaf_blast') }}</p>
                     <p class="mt-3 text-[13px] font-semibold text-moss">{{ __('landing.app.signs') }}</p>
                     <ul class="mt-1.5 space-y-2 text-[14px] leading-snug">
                         @foreach ($disease['signs'] as $sign)

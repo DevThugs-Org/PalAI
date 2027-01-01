@@ -34,9 +34,16 @@ class LandingTest extends TestCase
             ->assertSee(__('landing.benefits.title'), false)
             ->assertSee(__('landing.cta.title'), false)
             ->assertSee(__('landing.sample'), false)
-            ->assertSee(__('landing.footer.note'), false)
+            ->assertSee(__('landing.footer.top'), false)
+            ->assertDontSee('Prototype. Imagery is illustrative', false)
             ->assertSee('Sheath Blight', false)
-            ->assertSee('drone', false)
+            ->assertSee(__('health.leaf_blast'), false)
+            ->assertSee('Sample field map', false)
+            ->assertDontSee('Drone Field Insights', false)
+            ->assertDontSee('Open the live demo', false)
+            ->assertDontSee('Follow-up', false)
+            ->assertDontSee('Possible Sheath Blight', false)
+            ->assertSee('Notes', false)
             ->assertSee('Basic screening is free for farmers.', false)
             ->assertSee(route('login'), false)
             ->assertSee(route('register'), false)
@@ -54,14 +61,14 @@ class LandingTest extends TestCase
             ->assertSee('lang="fil"', false)
             ->assertSee(__('landing.hero.display_title', [], 'fil'), false)
             ->assertSee(__('landing.nav.features', [], 'fil'), false)
-            ->assertSee(__('landing.footer.note', [], 'fil'), false);
+            ->assertSee(__('landing.footer.top', [], 'fil'), false);
 
         $this->from('/')->post('/language', ['locale' => 'ceb'])->assertRedirect('/');
         $this->get('/')
             ->assertOk()
             ->assertSee('lang="ceb"', false)
             ->assertSee(__('landing.hero.display_title', [], 'ceb'), false)
-            ->assertSee(__('landing.footer.note', [], 'ceb'), false);
+            ->assertSee(__('landing.footer.top', [], 'ceb'), false);
     }
 
     public function test_authenticated_visitors_see_role_dashboard_links(): void
@@ -83,24 +90,35 @@ class LandingTest extends TestCase
         $this->get('/login')
             ->assertOk()
             ->assertSee(__('auth.welcome_back'), false)
+            ->assertSee(__('auth.welcome_lead'), false)
+            ->assertSee(__('auth.email'), false)
             ->assertSee(__('auth.sign_in'), false)
+            ->assertSee(__('auth.forgot'), false)
+            ->assertSee(route('password.request'), false)
             ->assertSee(__('auth.create_farmer'), false)
-            ->assertSee(__('auth.back_home'), false)
+            ->assertSee(__('auth.show'), false)
             ->assertSee('data-password-toggle', false)
+            ->assertSee('autocomplete="current-password"', false)
+            ->assertSee('images/auth/farmer.webp', false)
             ->assertSee('auth-page', false)
-            ->assertSee(__('landing.tagline'), false)
-            ->assertSee(__('landing.hero.title'), false)
-            ->assertDontSee('landing-nav', false);
+            ->assertSee(url('/'), false)
+            ->assertDontSee('landing-nav', false)
+            ->assertDontSee(__('auth.back_home'), false);
 
         $this->get('/register')
             ->assertOk()
             ->assertSee(__('auth.create_account'), false)
+            ->assertSee(__('auth.create_lead'), false)
             ->assertSee(__('auth.create_account_button'), false)
-            ->assertSee(__('auth.phone_optional'), false)
-            ->assertSee(__('auth.password_hint'), false)
+            ->assertSee(__('auth.phone'), false)
+            ->assertSee(__('auth.farmers_only'), false)
+            ->assertSee(__('auth.have_account'), false)
             ->assertSee('name="password_confirmation"', false)
+            ->assertSee('autocomplete="new-password"', false)
+            ->assertSee('images/auth/farmer.webp', false)
             ->assertSee('auth-page', false)
             ->assertDontSee('landing-nav', false)
-            ->assertDontSee('name="role"', false);
+            ->assertDontSee('name="role"', false)
+            ->assertDontSee(__('auth.phone_optional'), false);
     }
 }

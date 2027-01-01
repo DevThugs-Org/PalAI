@@ -148,7 +148,7 @@
         font-feature-settings: 'cv11', 'ss01';
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        text-rendering: optimizeLegibility;
+        text-rendering: auto;
     }
 
     .landing h1,
@@ -245,8 +245,10 @@
     }
 
     .landing-cutout {
+        object-fit: contain;
         mix-blend-mode: multiply;
         filter: brightness(1.13);
+        -webkit-mask-image: radial-gradient(circle, black 66%, transparent 80%);
         mask-image: radial-gradient(circle, black 66%, transparent 80%);
     }
 
@@ -466,29 +468,41 @@
         background: var(--color-cream);
     }
 
+    .landing h2.landing-season-kicker {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        text-wrap: pretty;
+    }
+
     .landing-season-photo {
         position: absolute;
         inset: 0;
-        opacity: 0;
+    }
+
+    .landing-season-photo .landing-cutout {
+        opacity: var(--stage-opacity, 0);
         transform: rotate(var(--stage-rotate, 0deg)) scale(var(--stage-scale, 1)) translateY(var(--stage-y, 0%));
         will-change: transform, opacity;
     }
 
-    .landing-season-photo.is-active {
-        opacity: 1;
+    .landing-season-photo.is-active .landing-cutout {
+        --stage-opacity: 1;
     }
 
     .landing-season-copy {
-        position: absolute;
-        inset: auto 0 0;
+        grid-column: 1;
+        grid-row: 1;
         opacity: 0;
         visibility: hidden;
-        transform: translateY(18px);
+        transform: translateY(1.25rem);
         transition: opacity 0.2s var(--ease-field), transform 0.2s var(--ease-field), visibility 0.2s;
     }
 
+    .landing-season-copy.is-before {
+        transform: translateY(-1.25rem);
+    }
+
     .landing-season-copy.is-active {
-        position: relative;
         opacity: 1;
         visibility: visible;
         transform: none;
@@ -510,11 +524,19 @@
         padding-block: 4rem;
     }
 
-    .no-js .landing-season-copy,
-    .no-js .landing-season-photo {
+    .no-js .landing-season-copy {
         position: relative;
         opacity: 1;
         visibility: visible;
+        transform: none;
+    }
+
+    .no-js .landing-season-photo {
+        position: relative;
+    }
+
+    .no-js .landing-season-photo .landing-cutout {
+        opacity: 1;
         transform: none;
     }
 
@@ -535,6 +557,10 @@
     }
 
     .landing-bowl {
+        background: var(--color-cream);
+    }
+
+    .landing-bowl .landing-cutout {
         transform: rotate(var(--bowl-rotate, 0deg));
         will-change: transform;
     }
@@ -634,31 +660,16 @@
         box-shadow: inset 0 0 0 2px var(--color-leaf);
     }
 
-    .js [data-reveal] {
-        opacity: 0;
-        transform: translateY(16px);
-        transition:
-            opacity 0.7s var(--ease-field),
-            transform 0.7s var(--ease-field);
-        transition-delay: var(--reveal-delay, 0ms);
-    }
-
-    .js [data-reveal].is-visible,
-    .no-js [data-reveal] {
-        opacity: 1;
-        transform: none;
-    }
-
     @media (prefers-reduced-motion: reduce) {
-        .js [data-reveal] {
-            opacity: 1;
-            transform: none;
-        }
-
         .js .landing-hero-word,
         .js .landing-about-word {
             animation: none;
             opacity: 1;
+            transform: none;
+        }
+
+        .landing-season-photo .landing-cutout,
+        .landing-bowl .landing-cutout {
             transform: none;
         }
 

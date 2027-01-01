@@ -3,7 +3,7 @@
 return [
     'meta' => [
         'title' => 'PalAI · Ang matag ani, magsugod sa usa ka dahon',
-        'description' => 'Kuhaa og litrato ang dahon sa humay. Susihon kini sa PalAI alang sa posibleng sakit, ipakita ang praktikal nga mga lakang, ug tipigan ang rekord uban sa imong humayan.',
+        'description' => 'Kuhaa og litrato ang dahon sa humay. Mohatag ang PalAI og pasiunang resulta ug tipigan ang rekord uban sa panahon sa imong umahan.',
     ],
 
     'skip' => 'Laktaw ngadto sa sulod',
@@ -12,7 +12,6 @@ return [
 
     'nav' => [
         'label' => 'Panguna nga nabigasyon',
-        'home' => 'Home',
         'about' => 'Mahitungod',
         'features' => 'Mga bahin',
         'how' => 'Unsaon paggamit',
@@ -28,23 +27,21 @@ return [
     ],
 
     'hero' => [
-        'title' => 'Mas Maalamong Pag‑uma og Humay, Gikan sa Binhi Hangtod sa Ani.',
         'display_title' => 'Ang matag ani, magsugod sa usa ka dahon.',
-        'text' => 'Kuhaa og litrato ang dahon sa humay. Susihon kini sa PalAI alang sa posibleng sakit, ipakita ang praktikal nga mga lakang, ug tipigan ang rekord uban sa imong humayan.',
+        'text' => 'Kuhaa og litrato ang dahon sa humay. Mohatag ang PalAI og pasiunang resulta, sama sa posibleng himsog o posibleng leaf blast, ug tipigan ang rekord uban sa panahon sa imong umahan.',
         'start' => 'Sugdi nga libre',
         'how' => 'Tan-awa kon giunsa',
         'previewLabel' => 'Naglihok nga preview sa pananglitan nga pagsusi sa dahon sa PalAI',
         'analyzing' => 'Gisusi ang mga marka ug kolor sa dahon…',
-        'image_alt' => 'Lunhaw nga humayan sa kabanikanhan',
     ],
 
     'about' => [
         'statement' => 'Gamay magsugod ang problema sa humayan: sa usa ka dahon, sa usa ka punoan. Tabangan ka sa PalAI nga mamatikdan kini, masabtan, ug mahinumdoman kon asa.',
         'portraitAlt' => 'Usa ka mag-uuma sa iyang humayan, nagtan-aw pag-ayo sa usa ka dahon',
         'farmerTitle' => 'Alang sa mag-uuma',
-        'farmerText' => 'Libre ang batakang pagsusi sa dahon. Pagkuha og litrato, basaha ang pasiunang resulta sa imong pinulongan, ug tipigi ang imong nakita sa saktong humayan.',
+        'farmerText' => 'Libre ang batakang pagsusi sa dahon. Pagkuha og litrato, basaha ang pasiunang resulta sa imong pinulongan, ug tipigi kini sa saktong panahon sa umahan.',
         'orgTitle' => 'Alang sa mga nagsuporta kanila',
-        'orgText' => 'Mahimong repasohon sa mga kooperatiba, lokal nga panggamhanan, asosasyon sa irigasyon ug komersiyal nga uma ang mga surbey sa drone uban sa mga obserbasyong gipaambit sa mag-uuma.',
+        'orgText' => 'Mahimong repasohon sa mga opisyal sa asosasyon ang mga rekord sa umahan nga gisumite sa miyembrong mag-uuma, uban sa membership nga mahimong apilan o biyaan sa mag-uuma.',
         'note' => 'Ang pagsusi sa PalAI usa ka giya, dili diyagnosis.',
     ],
 
@@ -54,26 +51,26 @@ return [
         'items' => [
             [
                 'title' => 'Pagsusi sa dahon',
-                'text' => 'Pagkuha o pag-upload og litrato sa usa ka dahon sa humay. Susihon kini sa PalAI alang sa posibleng Sheath Blight, Tungro, Blast o Bacterial Blight.',
+                'text' => 'Pagkuha o pag-upload og litrato sa usa ka dahon sa humay. Mohatag ang PalAI og pasiunang resulta: posibleng himsog, posibleng leaf blast, o dili sigurado.',
             ],
             [
                 'title' => 'Imong mga humayan',
-                'text' => 'Hatagi ang matag humayan og ngalan, gilapdon, barayti, petsa sa pagtanum ug yugto. Adunay kabutangan ang matag litrato ug nota.',
+                'text' => 'Irekord ang matag umahan ug luna nga adunay ngalan ug gilapdon, unya idugang ang barayti ug petsa sa pagtanum alang sa panahon. Ang yugto ug mga nota anaa sa mga buluhaton sa uma.',
             ],
             [
                 'title' => 'Mga rekord',
-                'text' => 'Gitipigan ang matag pagsusi uban sa litrato, humayan ug petsa. Salaa ang mga kinahanglan pang susihon pag-usab.',
+                'text' => 'Gitipigan ang matag pagsusi sa dahon uban sa litrato, panahon sa tanum ug kahimtang. Ablihi pag-usab ang rekord kon kinahanglan pang tan-awon.',
             ],
             [
-                'title' => 'Pagsusi pag-usab ug mga nota',
-                'text' => 'Pahinumdoman ka kon kanus-a balikan ang tanum ug unsay kuhaan og litrato. Idugang ang imong obserbasyon sa imong kaugalingong pulong.',
+                'title' => 'Mga buluhaton ug nota',
+                'text' => 'Irekord ang mga buluhaton sa tanum uban ang yugto ug imong kaugalingong nota. Baliki ang parehas nga tanum, litratohi pag-usab, ug itandi.',
             ],
         ],
     ],
 
     'app' => [
         'previewLabel' => 'Interaktibong preview sa PalAI app',
-        'tabs' => ['Susiha', 'Humayan', 'Rekord', 'Balikan'],
+        'tabs' => ['Susiha', 'Humayan', 'Rekord', 'Nota'],
         'scanTitle' => 'Susiha ang dahon sa imong humay',
         'scanText' => 'Pagpili og pananglitan nga litrato.',
         'analyze' => 'Susiha ang litrato',
@@ -95,14 +92,14 @@ return [
         'back' => 'Balik',
         'recordsTitle' => 'Mga rekord',
         'all' => 'Tanan',
-        'followup' => 'Susihon',
-        'savedStatus' => 'Natipigan',
+        'followup' => 'Dili klaro',
+        'savedStatus' => 'Nahuman na',
         'today' => 'Karon',
         'oct' => 'Okt',
         'sep' => 'Sep',
         'aug' => 'Ago',
-        'reminder' => 'Pahinumdom',
-        'recheck' => 'Susiha pag-usab ang Riverside Plot',
+        'reminder' => 'Pananglitan nga nota sa buluhaton',
+        'recheck' => 'Mga nota gikan sa Riverside Plot',
         'recheckSteps' => [
             'Balika ang mga tanum nga imong gisusi niadtong Oktubre 6.',
             'Kuhaa og litrato ang upak ug ubos nga bahin sa punoan sa sayong buntag.',
@@ -131,12 +128,12 @@ return [
             [
                 'stage' => 'Pagpanguhay',
                 'title' => 'Basaha kon unsa kini.',
-                'text' => 'Ipakita sa PalAI ang posibleng sakit, ang mga timailhang susihon sa humayan, ug ang buhaton karon. Ipakita kini sa teknisyan.',
+                'text' => 'Ipakita sa PalAI ang pasiunang resulta. Kon dili sigurado o murag leaf blast, ipasusi kini sa agronomo.',
             ],
             [
                 'stage' => 'Paghinog',
                 'title' => 'Balik ug tan-awa pag-usab.',
-                'text' => 'Sunda ang pahinumdom, litratohi ang parehas nga tanum, ug itandi. Ang imong mga nota ang magsumpay sa istorya.',
+                'text' => 'Baliki ang parehas nga tanum, litratohi pag-usab, ug itandi. Ang mga nota sa buluhaton ang magsumpay sa istorya.',
             ],
             [
                 'stage' => 'Naani na',
@@ -148,8 +145,8 @@ return [
 
     'guidance' => [
         'title' => 'Dili kini mohunong sa ngalan sa sakit.',
-        'text' => 'Human sa pagsusi, himoon sa PalAI nga mubo nga lista ang resulta: unsay susihon, unsay buhaton karon, ug unsay usbon sa sunod nga pagtanum.',
-        'choose' => 'Pagpili og pananglitan nga resulta',
+        'text' => 'Karon mohatag ang PalAI og posibleng himsog, posibleng leaf blast, o dili sigurado. Ang mga kard sa ubos mga nota gikan sa giya alang sa kasagarang sakit sa humay, dili dugang nga label sa classifier.',
+        'choose' => 'Pagpili og sakit nga repasohon',
         'cause' => 'Hinungdan',
         'part' => 'Apektadong bahin',
         'when' => 'Kanus-a mokaylap',
@@ -168,7 +165,7 @@ return [
     'diseases' => [
         'sheath' => [
             'name' => 'Sheath Blight',
-            'title' => 'Posibleng Sheath Blight',
+            'title' => 'Sheath Blight',
             'label' => 'Sakit sa upak nga nagputos sa punoan sa humay.',
             'cause' => 'Fungus (Rhizoctonia solani)',
             'part' => 'Upak ug ubos nga punoan',
@@ -184,7 +181,7 @@ return [
         ],
         'tungro' => [
             'name' => 'Tungro',
-            'title' => 'Posibleng Tungro',
+            'title' => 'Tungro',
             'label' => 'Sakit nga may kalabotan sa pagdalag ug pagkabansot sa humay.',
             'cause' => 'Virus nga gidala sa berdeng lukso-lukso',
             'part' => 'Tibuok tanum',
@@ -202,7 +199,7 @@ return [
         ],
         'blast' => [
             'name' => 'Blast',
-            'title' => 'Posibleng Blast',
+            'title' => 'Blast',
             'label' => 'Sakit nga mahimong magpakita og mata-mata sa dahon.',
             'cause' => 'Fungus (Pyricularia oryzae)',
             'part' => 'Dahon, liog sa uhay, ug uhay',
@@ -218,7 +215,7 @@ return [
         ],
         'blight' => [
             'name' => 'Bacterial Blight',
-            'title' => 'Posibleng Bacterial Blight',
+            'title' => 'Bacterial Blight',
             'label' => 'Sakit nga may kalabotan sa pagdalag ug pagkalaya sa dahon.',
             'cause' => 'Bakterya (Xanthomonas oryzae)',
             'part' => 'Kilid ug tumoy sa dahon',
@@ -236,7 +233,7 @@ return [
 
     'guides' => [
         'title' => 'Mga giya nga imong maablihan, mabasa ug masusi.',
-        'text' => 'Gipahiangay ang mga lakang sa PalAI gikan sa mga giya sa Department of Agriculture. Mabasa nimo ang tibuok dokumento, matag panid.',
+        'text' => 'Ang mga ulohan sa ubos mga giya sa Department of Agriculture, sumala sa pagkapatik. Sa app, hangyoon una sa pagsusi nga mokonsulta sa agronomo.',
         'languageNote' => 'Gipakita ang mga ulohan sumala sa pagkapatik.',
         'items' => [
             ['title' => 'Giya sa Pagdumala sa Humayan'],
@@ -262,10 +259,10 @@ return [
 
     'field' => [
         'title' => 'Gikan sa usa ka dahon ngadto sa tibuok humayan.',
-        'text' => 'Mahimong itapad sa mga organisasyong miapil ang mga surbey sa drone ug ang mga rekord nga gipaambit sa mag-uuma, aron makita kon asa una moadto.',
-        'boardLabel' => 'Interaktibong preview sa mga nakita sa humayan gikan sa drone',
-        'board' => 'Drone Field Insights',
-        'survey' => 'Demo Survey 001 · Okt 5, 2026',
+        'text' => 'Gipakita sa pananglitan nga mapa kon unsaon pagtapad ang tan-aw sa uma sa mga rekord sa dahon. Karon gitipigan sa PalAI ang rekord sa umahan, luna ug pagsusi. Dili kini magpalupad og drone o magpahigayon og surbey gikan sa itaas.',
+        'boardLabel' => 'Interaktibong preview sa pananglitan nga mapa sa uma',
+        'board' => 'Pananglitan nga mapa sa uma',
+        'survey' => 'Pananglitan nga mapa 001 · Okt 5, 2026',
         'layers' => ['Gikan sa itaas', 'Multispectral', 'Prayoridad'],
         'layerLabel' => 'Layer sa surbey',
         'boundaries' => 'Mga utlanan sa humayan',
@@ -294,7 +291,7 @@ return [
                 'action' => 'Susiha ang lebel sa tubig ug kolor sa tanum sa sunod nga pagbisita.',
             ],
         ],
-        'note' => 'Ang pagsusi sa mobile dili magpalupad og drone. Bulag nga serbisyo ang surbey sa drone nga gihikay sa mga organisasyong miapil, ug ang mga sumbanan gikan sa itaas dili makapamatuod og sakit.',
+        'note' => 'Pananglitan nga datos lamang kini nga board. Dili magpadagan og drone ang PalAI, ug dili makapamatuod og sakit ang mga sumbanan gikan sa itaas.',
         'imageAlt' => 'Ilustrasyon sa mga humayan tupad sa kanal sa irigasyon, gikan sa itaas',
     ],
 
@@ -304,11 +301,11 @@ return [
         'items' => [
             [
                 'title' => 'Mahibalo ka kon asa una motan-aw.',
-                'text' => 'Mag-una ang mga rekord nga kinahanglang susihon pag-usab, busa sa saktong dapit magsugod ang imong paglibot.',
+                'text' => 'Magpabilin ang rekord sa pagsusi sa panahon sa tanum, busa mahimong magsugod ang paglibot sa uma gikan sa pinakabag-ong litrato ug nota.',
             ],
             [
                 'title' => 'Naay hinungdan ang matag lihok.',
-                'text' => 'Sa dili pa mag-abono, magpatubig o mag-isprey, naa na sa imong atubangan ang mga timailhan ug tambag sa giya.',
+                'text' => 'Sa dili pa tambalan ang tanum, mahimo nimong ipakita sa teknisyan sa agrikultura ang litrato ug ang pasiunang resulta.',
             ],
             [
                 'title' => 'Naa kay ikapakita.',
@@ -316,7 +313,7 @@ return [
             ],
             [
                 'title' => 'Ikaw ang naggunit sa imong mga rekord.',
-                'text' => 'Ikaw ang mopili kon unsang rekord ang ipaambit sa organisasyon, ug mahimo nimong hunongon ang pagpaambit.',
+                'text' => 'Mahimo kang moapil o mobiya sa asosasyon gikan sa imong profile. Human niana, mahimong repasohon sa mga opisyal ang gisumiteng rekord sa umahan.',
             ],
         ],
     ],
@@ -325,17 +322,10 @@ return [
         'title' => 'Andam na ang imong humayan. Sugdi sa usa ka dahon.',
         'text' => 'Libre ang batakang pagsusi alang sa mag-uuma.',
         'start' => 'Paghimo og libre nga account',
-        'demo' => 'Ablihi ang live demo',
+        'demo' => 'Pag-login',
     ],
 
     'footer' => [
-        'explore' => 'Tan-awa',
-        'guides' => 'Mga giya',
-        'account' => 'Account',
-        'help' => 'Tabang ug kontak',
-        'helpText' => 'Nabalaka sa resulta? Ipakita ang litrato ug imong mga nota sa Municipal Agriculture Office o sa teknisyan sa agrikultura.',
-        'demo' => 'Live demo sa PalAI',
-        'note' => 'Prototype. Ilustrasyon ang mga hulagway, ug pananglitan lamang ang tanang datos sa surbey, humayan ug mag-uuma. Ang pagsusi sa PalAI usa ka giya, dili diyagnosis.',
         'top' => 'Balik sa ibabaw',
     ],
 ];

@@ -3,7 +3,7 @@
 return [
     'meta' => [
         'title' => 'PalAI · Bawat ani, nagsisimula sa isang dahon',
-        'description' => 'Kunan ng litrato ang dahon ng palay. Susuriin ito ng PalAI para sa posibleng sakit, ibibigay ang mga praktikal na hakbang, at itatago ang talaan kasama ng iyong bukid.',
+        'description' => 'Kunan ng litrato ang dahon ng palay. Magbibigay ang PalAI ng paunang resulta at itatago ang talaan kasama ng panahon ng iyong sakahan.',
     ],
 
     'skip' => 'Lumaktaw sa nilalaman',
@@ -12,7 +12,6 @@ return [
 
     'nav' => [
         'label' => 'Pangunahing nabigasyon',
-        'home' => 'Home',
         'about' => 'Tungkol',
         'features' => 'Mga tampok',
         'how' => 'Paano gamitin',
@@ -28,23 +27,21 @@ return [
     ],
 
     'hero' => [
-        'title' => 'Mas Matalinong Pagsasaka ng Palay, Mula Binhi Hanggang Ani.',
         'display_title' => 'Bawat ani, nagsisimula sa isang dahon.',
-        'text' => 'Kunan ng litrato ang dahon ng palay. Susuriin ito ng PalAI para sa posibleng sakit, ibibigay ang mga praktikal na hakbang, at itatago ang talaan kasama ng iyong bukid.',
+        'text' => 'Kunan ng litrato ang dahon ng palay. Magbibigay ang PalAI ng paunang resulta, gaya ng maaaring malusog o posibleng leaf blast, at itatago ang talaan kasama ng panahon ng iyong sakahan.',
         'start' => 'Magsimula nang libre',
         'how' => 'Tingnan kung paano',
         'previewLabel' => 'Gumagalaw na preview ng halimbawang pagsusuri ng dahon sa PalAI',
         'analyzing' => 'Sinusuri ang mga marka at kulay ng dahon…',
-        'image_alt' => 'Luntiang palayan sa kanayunan',
     ],
 
     'about' => [
         'statement' => 'Maliit magsimula ang problema sa palayan: sa isang dahon, sa isang tangkay. Tinutulungan ka ng PalAI na mapansin ito, maunawaan, at matandaan kung saan.',
         'portraitAlt' => 'Isang magsasaka sa gitna ng kanyang palayan, tinitingnan nang malapitan ang isang dahon',
         'farmerTitle' => 'Para sa magsasaka',
-        'farmerText' => 'Libre ang batayang pagsusuri ng dahon. Kumuha ng litrato, basahin ang paunang resulta sa sarili mong wika, at i-save ang nakita mo sa tamang bukid.',
+        'farmerText' => 'Libre ang batayang pagsusuri ng dahon. Kumuha ng litrato, basahin ang paunang resulta sa sarili mong wika, at itabi ito sa tamang panahon ng sakahan.',
         'orgTitle' => 'Para sa mga sumusuporta sa kanila',
-        'orgText' => 'Maaaring repasuhin ng mga kooperatiba, lokal na pamahalaan, samahan ng irigasyon at komersiyal na sakahan ang mga survey ng drone kasama ng mga obserbasyong ibinahagi ng magsasaka.',
+        'orgText' => 'Maaaring repasuhin ng mga opisyal ng asosasyon ang mga talaan ng sakahan na isinumite ng kasaping magsasaka, kasama ang membership na maaaring salihan o iwan ng magsasaka.',
         'note' => 'Ang pagsusuri ng PalAI ay gabay, hindi diyagnosis.',
     ],
 
@@ -54,26 +51,26 @@ return [
         'items' => [
             [
                 'title' => 'Pagsusuri ng dahon',
-                'text' => 'Kumuha o mag-upload ng litrato ng isang dahon ng palay. Susuriin ito ng PalAI para sa posibleng Sheath Blight, Tungro, Blast o Bacterial Blight.',
+                'text' => 'Kumuha o mag-upload ng litrato ng isang dahon ng palay. Magbibigay ang PalAI ng paunang resulta: maaaring malusog, posibleng leaf blast, o hindi tiyak.',
             ],
             [
                 'title' => 'Ang iyong mga bukid',
-                'text' => 'Bigyan ang bawat bukid ng pangalan, lawak, barayti ng palay, petsa ng pagtatanim at yugto. May kinalalagyan ang bawat litrato at tala.',
+                'text' => 'Itala ang bawat sakahan at pitak na may pangalan at lawak, saka idagdag ang barayti at petsa ng pagtatanim para sa panahon. Ang yugto at mga tala ay kasama sa mga gawain sa bukid.',
             ],
             [
                 'title' => 'Mga talaan',
-                'text' => 'Nakatago ang bawat pagsusuri kasama ang litrato, bukid at petsa. Salain ang mga kailangan pang balikan.',
+                'text' => 'Nakatago ang bawat pagsusuri ng dahon kasama ang litrato, panahon ng pananim at katayuan. Buksan muli ang talaan kapag kailangan pang tingnan.',
             ],
             [
-                'title' => 'Pagbalik at mga tala',
-                'text' => 'Ipapaalala sa iyo kung kailan babalikan ang tanim at kung ano ang kukunan. Idagdag ang obserbasyon mo sa sarili mong salita.',
+                'title' => 'Mga gawain at tala',
+                'text' => 'Itala ang mga gawain sa pananim kasama ang yugto at sarili mong tala. Balikan ang parehong tanim, kunan muli, at ihambing.',
             ],
         ],
     ],
 
     'app' => [
         'previewLabel' => 'Interaktibong preview ng PalAI app',
-        'tabs' => ['I-scan', 'Bukid', 'Talaan', 'Balikan'],
+        'tabs' => ['I-scan', 'Bukid', 'Talaan', 'Tala'],
         'scanTitle' => 'Suriin ang dahon ng iyong palay',
         'scanText' => 'Pumili ng halimbawang litrato na susuriin.',
         'analyze' => 'Suriin ang litrato',
@@ -95,14 +92,14 @@ return [
         'back' => 'Bumalik',
         'recordsTitle' => 'Mga talaan',
         'all' => 'Lahat',
-        'followup' => 'Balikan',
-        'savedStatus' => 'Naka-save',
+        'followup' => 'Hindi tiyak',
+        'savedStatus' => 'Tapos na',
         'today' => 'Ngayon',
         'oct' => 'Okt',
         'sep' => 'Set',
         'aug' => 'Ago',
-        'reminder' => 'Paalala',
-        'recheck' => 'Balikan ang Riverside Plot',
+        'reminder' => 'Halimbawang tala ng gawain',
+        'recheck' => 'Mga tala mula sa Riverside Plot',
         'recheckSteps' => [
             'Balikan ang mga tanim na sinuri mo noong Oktubre 6.',
             'Kunan ang upak at ibabang tangkay sa liwanag ng umaga.',
@@ -131,12 +128,12 @@ return [
             [
                 'stage' => 'Paglilihi',
                 'title' => 'Basahin kung ano ito.',
-                'text' => 'Ipapakita ng PalAI ang posibleng sakit, ang mga palatandaang titingnan sa bukid, at ang gagawin ngayon. Ipakita ito sa teknisyan.',
+                'text' => 'Ipapakita ng PalAI ang paunang resulta. Kung hindi tiyak o mukhang leaf blast, ipasuri ito sa agronomo.',
             ],
             [
                 'stage' => 'Paghinog',
                 'title' => 'Bumalik at tingnan muli.',
-                'text' => 'Sundan ang paalala, kunan ang parehong tanim, at ihambing. Pinag-uugnay ng mga tala mo ang buong kuwento.',
+                'text' => 'Balikan ang parehong tanim, kunan muli, at ihambing. Pinag-uugnay ng mga tala sa gawain ang buong kuwento.',
             ],
             [
                 'stage' => 'Naani na',
@@ -148,8 +145,8 @@ return [
 
     'guidance' => [
         'title' => 'Hindi ito tumitigil sa pangalan ng sakit.',
-        'text' => 'Pagkatapos ng pagsusuri, ginagawa ng PalAI na maikling listahan ang resulta: ano ang titingnan, ano ang gagawin ngayon, at ano ang babaguhin sa susunod na pagtatanim.',
-        'choose' => 'Pumili ng halimbawang resulta',
+        'text' => 'Kasalukuyang nagbibigay ang PalAI ng maaaring malusog, posibleng leaf blast, o hindi tiyak. Ang mga kard sa ibaba ay tala mula sa gabay para sa karaniwang sakit ng palay, hindi dagdag na label ng classifier.',
+        'choose' => 'Pumili ng sakit na rerepasuhin',
         'cause' => 'Sanhi',
         'part' => 'Apektadong bahagi',
         'when' => 'Kailan kumakalat',
@@ -168,7 +165,7 @@ return [
     'diseases' => [
         'sheath' => [
             'name' => 'Sheath Blight',
-            'title' => 'Posibleng Sheath Blight',
+            'title' => 'Sheath Blight',
             'label' => 'Sakit ng upak na bumabalot sa tangkay ng palay.',
             'cause' => 'Fungus (Rhizoctonia solani)',
             'part' => 'Upak at ibabang tangkay',
@@ -184,7 +181,7 @@ return [
         ],
         'tungro' => [
             'name' => 'Tungro',
-            'title' => 'Posibleng Tungro',
+            'title' => 'Tungro',
             'label' => 'Sakit na kaugnay ng paninilaw at pagkabansot ng palay.',
             'cause' => 'Virus na dala ng berdeng ngusong-kabayo',
             'part' => 'Buong tanim',
@@ -202,7 +199,7 @@ return [
         ],
         'blast' => [
             'name' => 'Blast',
-            'title' => 'Posibleng Blast',
+            'title' => 'Blast',
             'label' => 'Sakit na maaaring lumitaw bilang mga batik sa dahon.',
             'cause' => 'Fungus (Pyricularia oryzae)',
             'part' => 'Dahon, leeg ng uhay at uhay',
@@ -218,7 +215,7 @@ return [
         ],
         'blight' => [
             'name' => 'Bacterial Blight',
-            'title' => 'Posibleng Bacterial Blight',
+            'title' => 'Bacterial Blight',
             'label' => 'Sakit na kaugnay ng paninilaw at pagkalanta ng mga dahon.',
             'cause' => 'Bakterya (Xanthomonas oryzae)',
             'part' => 'Gilid at dulo ng dahon',
@@ -236,7 +233,7 @@ return [
 
     'guides' => [
         'title' => 'Mga gabay na mabubuksan, mababasa at masusuri mo.',
-        'text' => 'Hango sa mga gabay ng Department of Agriculture ang mga hakbang ng PalAI. Mababasa mo ang buong dokumento, pahina por pahina.',
+        'text' => 'Ang mga pamagat sa ibaba ay mga gabay ng Department of Agriculture, ayon sa pagkakalathala. Sa app, hinihiling muna ng pagsusuri na kumonsulta sa agronomo.',
         'languageNote' => 'Nakasulat ang mga pamagat ayon sa pagkakalathala.',
         'items' => [
             ['title' => 'Giya sa Pagdumala sa Humayan'],
@@ -262,10 +259,10 @@ return [
 
     'field' => [
         'title' => 'Mula sa isang dahon hanggang sa buong bukid.',
-        'text' => 'Maaaring itabi ng mga kalahok na organisasyon ang mga survey ng drone sa mga talaang piniling ibahagi ng magsasaka, para makita kung saan unang pupunta.',
-        'boardLabel' => 'Interaktibong preview ng mga nakita ng drone sa bukid',
-        'board' => 'Drone Field Insights',
-        'survey' => 'Demo Survey 001 · Okt 5, 2026',
+        'text' => 'Ipinapakita ng halimbawang mapa kung paano maaaring itabi ang tanaw ng bukid sa mga talaan ng dahon. Kasalukuyang itinatago ng PalAI ang talaan ng sakahan, pitak at pagsusuri. Hindi ito nagpapalipad ng drone o nagsasagawa ng survey mula sa itaas.',
+        'boardLabel' => 'Interaktibong preview ng halimbawang mapa ng bukid',
+        'board' => 'Halimbawang mapa ng bukid',
+        'survey' => 'Halimbawang mapa 001 · Okt 5, 2026',
         'layers' => ['Mula sa itaas', 'Multispectral', 'Prayoridad'],
         'layerLabel' => 'Layer ng survey',
         'boundaries' => 'Mga hangganan ng bukid',
@@ -294,7 +291,7 @@ return [
                 'action' => 'Tingnan ang antas ng tubig at kulay ng tanim sa susunod na pagbisita.',
             ],
         ],
-        'note' => 'Hindi nagpapalipad ng drone ang mobile scan. Hiwalay na serbisyo ang survey ng drone na inaayos ng mga kalahok na organisasyon, at hindi nagpapatunay ng sakit ang mga nakikita mula sa itaas.',
+        'note' => 'Halimbawang datos lamang ang board na ito. Hindi nagpapatakbo ng drone ang PalAI, at hindi magpapatunay ng sakit ang mga pattern mula sa itaas.',
         'imageAlt' => 'Ilustrasyon ng mga palayan sa tabi ng kanal ng irigasyon, kuha mula sa itaas',
     ],
 
@@ -304,11 +301,11 @@ return [
         'items' => [
             [
                 'title' => 'Alam mo kung saan unang titingin.',
-                'text' => 'Nangingibabaw ang mga talaang kailangang balikan, kaya sa tamang lugar nagsisimula ang pag-ikot mo sa bukid.',
+                'text' => 'Nananatili ang talaan ng pagsusuri sa panahon ng pananim, kaya maaaring magsimula ang pag-ikot sa bukid mula sa pinakabagong litrato at tala.',
             ],
             [
                 'title' => 'May dahilan ang bawat kilos.',
-                'text' => 'Bago mag-abono, magpatubig o mag-spray, nasa harap mo na ang mga palatandaan at payo ng gabay.',
+                'text' => 'Bago gamutin ang tanim, maaari mong ipakita sa teknisyan ng agrikultura ang litrato at ang paunang resulta.',
             ],
             [
                 'title' => 'May maipapakita ka.',
@@ -316,7 +313,7 @@ return [
             ],
             [
                 'title' => 'Hawak mo ang iyong mga talaan.',
-                'text' => 'Ikaw ang pumipili kung aling talaan ang ibabahagi sa organisasyon, at maaari mong itigil ang pagbabahagi.',
+                'text' => 'Maaari kang sumali o umalis sa asosasyon mula sa iyong profile. Pagkatapos, maaaring repasuhin ng mga opisyal ang isinumiteng talaan ng sakahan.',
             ],
         ],
     ],
@@ -325,17 +322,10 @@ return [
         'title' => 'Handa na ang bukid mo. Magsimula sa isang dahon.',
         'text' => 'Libre ang batayang pagsusuri para sa magsasaka.',
         'start' => 'Gumawa ng libreng account',
-        'demo' => 'Buksan ang live demo',
+        'demo' => 'Mag-log in',
     ],
 
     'footer' => [
-        'explore' => 'Tuklasin',
-        'guides' => 'Mga gabay',
-        'account' => 'Account',
-        'help' => 'Tulong at ugnayan',
-        'helpText' => 'Nag-aalala sa resulta? Ipakita ang litrato at mga tala mo sa Municipal Agriculture Office o sa teknisyan ng agrikultura.',
-        'demo' => 'Live demo ng PalAI',
-        'note' => 'Prototype. Ilustrasyon ang mga larawan, at kathang-isip ang lahat ng datos ng survey, bukid at magsasaka. Ang pagsusuri ng PalAI ay gabay, hindi diyagnosis.',
         'top' => 'Bumalik sa itaas',
     ],
 ];
