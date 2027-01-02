@@ -11,8 +11,8 @@ use App\Models\Harvest;
 use App\Models\Role;
 use App\Models\Subscription;
 use App\Models\User;
+use App\Notifications\ResetAccountPassword as ResetPassword;
 use App\Services\SubscriptionBillingService;
-use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
@@ -38,8 +38,10 @@ class PlatformTest extends TestCase
             $this->get($url)->assertOk();
         }
         $this->get('/farmer')->assertRedirect('/login');
-        $data = ['name' => 'F', 'email' => 'f@example.test', 'password' => 'secret-test', 'password_confirmation' => 'secret-test', 'role_id' => 3];
-        $this->post('/register', $data)->assertRedirect('/farmer');
+        $data = ['name' => 'F', 'email' => 'f@example.test', 'password' => 'synthetic-passphrase', 'password_confirmation' => 'synthetic-passphrase', 'role_id' => 3];
+        $this->post('/register', $data)->assertRedirect('/login');
+        $this->assertGuest();
+        $this->post('/login', array_intersect_key($data, array_flip(['email', 'password'])))->assertRedirect('/farmer');
         $user = User::sole();
         $this->assertSame('farmer', $user->role->name);
         $this->post('/language', ['locale' => 'ceb'])->assertRedirect();
@@ -50,11 +52,11 @@ class PlatformTest extends TestCase
         $this->post('/forgot-password', ['email' => $user->email])->assertRedirect();
         Notification::assertSentTo($user, ResetPassword::class, function ($notice) use ($user) {
             $this->get('/reset-password/'.$notice->token)->assertOk();
-            $this->post('/reset-password', ['email' => $user->email, 'token' => $notice->token, 'password' => 'new-password', 'password_confirmation' => 'new-password'])->assertRedirect('/login');
+            $this->post('/reset-password', ['email' => $user->email, 'token' => $notice->token, 'password' => 'updated-passphrase', 'password_confirmation' => 'updated-passphrase'])->assertRedirect('/login');
 
             return true;
         });
-        $this->post('/login', ['email' => $user->email, 'password' => 'new-password'])->assertRedirect('/farmer');
+        $this->post('/login', ['email' => $user->email, 'password' => 'updated-passphrase'])->assertRedirect('/farmer');
         $this->assertDatabaseCount('audit_logs', 2);
         $this->expectException(\LogicException::class);
         AuditLog::first()->update(['action' => 'deleted']);
@@ -82,15 +84,18 @@ class PlatformTest extends TestCase
     public function test_membership_payment_notifications_and_report_scope(): void
     {
         $admin = $this->account('admin');
+        $this->flushSession();
         $this->actingAs($admin)->post('/admin/associations', ['name' => 'North', 'province' => 'Cebu', 'municipality' => 'Bogo'])->assertSessionHasNoErrors();
         $group = Association::sole();
         $this->post("/admin/associations/$group->id/officer", ['name' => 'Officer', 'email' => 'o@example.test', 'password' => 'example-test', 'password_confirmation' => 'example-test'])->assertSessionHasNoErrors();
         $officer = User::whereEmail('o@example.test')->sole();
         $season = CropSeason::factory()->create();
         $farmer = $season->farmPlot->farm->user;
+        $this->flushSession();
         $this->actingAs($farmer)->post("/farmer/profile/join/$group->id")->assertRedirect();
         $member = $farmer->memberships()->sole();
         $other = AssociationMember::factory()->create();
+        $this->flushSession();
         $this->actingAs($officer)->post("/association/members/$other->id", ['status' => 'active'])->assertForbidden();
         $this->post("/association/members/$member->id", ['status' => 'active'])->assertRedirect();
         $this->get('/association/members')->assertOk();
@@ -100,22 +105,27 @@ class PlatformTest extends TestCase
         $this->post('/association/subscription', $period)->assertSessionHasErrors('payment_reference');
         $this->post('/association/subscription', ['payment_reference' => 'XYZ'] + $period)->assertSessionHasErrors('starts_on');
         $sub = Subscription::sole();
+        $this->flushSession();
         $this->actingAs($admin)->get('/admin/associations')->assertOk()->assertSee('ABC');
         $this->get('/admin/farmers')->assertOk();
         $this->post("/admin/associations/payments/$sub->id/confirm")->assertRedirect();
+        $this->flushSession();
         $this->actingAs($officer)->post('/association/announcements', ['message' => 'Meeting'])->assertRedirect();
         Expense::factory()->count(2)->create(['crop_season_id' => $season->id, 'amount_centavos' => 1100]);
         Harvest::factory()->count(2)->create(['crop_season_id' => $season->id, 'quantity_kg' => 15]);
         Expense::factory()->create(['amount_centavos' => 900]);
         $this->get('/association/reports')->assertOk()->assertSee('2200')->assertSee('30');
         $this->get('/association/reports/export')->assertDownload('palai.csv');
+        $this->flushSession();
         $this->actingAs($farmer)->get('/notifications')->assertOk()->assertSee('Meeting');
         $this->post("/farmer/profile/leave/$member->id")->assertRedirect();
+        $this->flushSession();
         $this->actingAs($officer)->get('/association/reports')->assertDontSee('2200');
         $this->travel(367)->days();
         app(SubscriptionBillingService::class)->expire();
         $this->assertSame('expired', $sub->fresh()->status->value);
         $this->post('/association/announcements', ['message' => 'Meeting'])->assertForbidden();
+        $this->flushSession();
         $this->actingAs($farmer)->get('/farmer/reports')->assertOk()->assertSee('2200');
     }
 }

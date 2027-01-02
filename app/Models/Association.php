@@ -9,7 +9,14 @@ class Association extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'municipality', 'province', 'contact'];
+    protected $fillable = ['name', 'municipality', 'province', 'contact', 'address', 'latitude', 'longitude'];
+
+    protected $casts = ['latitude' => 'decimal:7', 'longitude' => 'decimal:7', 'location_confirmed' => 'boolean'];
+
+    public function located(): bool
+    {
+        return $this->latitude !== null && $this->longitude !== null;
+    }
 
     public function members()
     {

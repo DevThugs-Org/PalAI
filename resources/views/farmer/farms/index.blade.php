@@ -13,6 +13,7 @@
 @if($farm->status->canTransitionTo(\App\Domain\Farming\Enums\FarmStatus::Submitted))
 <form method="post" action="{{ route('farmer.farms.submit',$farm) }}">@csrf<button>{{ __('farming.submit') }}</button></form>
 @endif
+@if($farm->status->value!='submitted')
 <details><summary>{{ __('farming.add_plot') }}</summary>
 <form method="post" action="{{ route('farmer.plots.store',$farm) }}">@csrf
 <label>{{ __('farming.name') }}<input required name="name"></label>
@@ -20,6 +21,7 @@
 <input type="hidden" name="latitude" value="{{ $farm->latitude }}"><input type="hidden" name="longitude" value="{{ $farm->longitude }}">
 <x-map :editable="true"/>
 <button>{{ __('farming.add_plot') }}</button></form></details>
+@endif
 @foreach($farm->plots as $plot)
 <h3>{{ $plot->name }} · {{ $plot->area_ha }} ha</h3>
 @if($plot->boundary)<x-map :boundary="$plot->boundary"/>@endif

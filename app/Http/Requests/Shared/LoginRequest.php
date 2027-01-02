@@ -2,12 +2,10 @@
 
 namespace App\Http\Requests\Shared;
 
-use Illuminate\Foundation\Http\FormRequest;
-
-class LoginRequest extends FormRequest
+class LoginRequest extends AuthRequest
 {
     public function rules(): array
     {
-        return ['email' => 'required|email|max:255', 'password' => 'required|string'];
+        return ['email' => 'required|string|email|max:255', 'remember' => 'sometimes|boolean', 'password' => 'required|string'];
     }
 }

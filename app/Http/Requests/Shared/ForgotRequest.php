@@ -2,12 +2,10 @@
 
 namespace App\Http\Requests\Shared;
 
-use Illuminate\Foundation\Http\FormRequest;
-
-class ForgotRequest extends FormRequest
+class ForgotRequest extends AuthRequest
 {
     public function rules(): array
     {
-        return ['email' => 'required|email|max:255'];
+        return ['email' => 'required|string|email|max:255'];
     }
 }

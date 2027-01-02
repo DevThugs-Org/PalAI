@@ -1,12 +1,13 @@
-@extends('layouts.base')
+@extends('layouts.auth')
+@section('title',__('auth.create'))
+@section('intro',__('auth.farmer'))
 @section('content')
-<h1>{{__('auth.register')}}</h1><form method="post" action="{{route('register.store')}}">@csrf
-
-<label>{{__('common.name')}}<input name="name" type="text" required></label>
-<label>{{__('auth.email')}}<input name="email" type="email" required></label>
-<label>{{__('common.phone')}}<input name="phone" type="text" ></label>
-<label>{{__('auth.password')}}<input name="password" type="password" minlength="10" required></label>
-<label>{{__('auth.password_confirmation')}}<input name="password_confirmation" type="password" minlength="10" required></label>
-<button>{{__('auth.register')}}</button></form>
-
+<form method="post" action="{{route('register.store')}}">@csrf
+    <x-auth.field name="name" autocomplete="name"/>
+    <x-auth.field name="email" type="email" autocomplete="email"/>
+    <x-auth.field name="phone" type="tel" autocomplete="tel"/>
+    @include('auth.passwords')
+    <x-auth.submit>{{__('auth.signup')}}</x-auth.submit>
+</form>
+<p class="secondary">{{__('auth.existing')}} <a href="{{route('login')}}">{{__('auth.login')}}</a></p>
 @endsection

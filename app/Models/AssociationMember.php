@@ -8,6 +8,7 @@ use App\Domain\Membership\Events\MembershipStatusChanged;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class AssociationMember extends Model
 {
@@ -36,7 +37,9 @@ class AssociationMember extends Model
             $member = self::lockForUpdate()->findOrFail($this->id);
             abort_unless($member->status->canTransitionTo($next), 422);
             if ($next === MembershipStatus::Active) {
-                abort_if(self::where('user_id', $member->user_id)->where('status', 'active')->exists(), 422);
+                if (self::where('user_id', $member->user_id)->where('status', 'active')->exists()) {
+                    throw ValidationException::withMessages(['status' => __('admin.other')]);
+                }
                 $member->joined_at ??= now();
             }
             $member->status = $next;

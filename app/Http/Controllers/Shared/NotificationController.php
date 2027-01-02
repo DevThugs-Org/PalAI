@@ -8,7 +8,9 @@ class NotificationController
 {
     public function index(Request $request)
     {
-        return view('notifications', ['items' => $request->user()->notifications()->paginate(20)]);
+        $view = $request->user()->role->name === 'admin' ? 'admin.notifications.index' : 'notifications';
+
+        return view($view, ['items' => $request->user()->notifications()->paginate(20)]);
     }
 
     public function read(Request $request, string $id)

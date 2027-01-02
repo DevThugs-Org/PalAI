@@ -1,10 +1,12 @@
-@extends('layouts.base')
+@extends('layouts.auth')
+@section('title',__('auth.reset'))
+@section('intro',__('auth.requirements'))
 @section('content')
-<h1>{{__('auth.reset')}}</h1><form method="post" action="{{route('password.update')}}">@csrf
-<input type="hidden" name="token" value="{{$token}}">
-<label>{{__('auth.email')}}<input name="email" type="email" required></label>
-<label>{{__('auth.password')}}<input name="password" type="password" minlength="10" required></label>
-<label>{{__('auth.password_confirmation')}}<input name="password_confirmation" type="password" minlength="10" required></label>
-<button>{{__('auth.reset')}}</button></form>
-
+<form method="post" action="{{route('password.update')}}">@csrf
+    <input type="hidden" name="token" value="{{$token}}">
+    <x-auth.field name="email" type="email" autocomplete="email" :value="$email ?? request()->query('email','')"/>
+    @include('auth.passwords')
+    <x-auth.submit>{{__('auth.reset')}}</x-auth.submit>
+</form>
+<p class="secondary"><a href="{{route('login')}}">{{__('auth.login')}}</a></p>
 @endsection

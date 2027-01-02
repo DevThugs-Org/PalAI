@@ -2,15 +2,17 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Domain\Identity\Events\RoleChanged;
+use App\Notifications\VerifyAccountEmail;
+use App\Services\SamplePeople;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -46,8 +48,22 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password' => 'hashed', 'email_verification_required' => 'boolean',
         ];
+    }
+
+    public function routeNotificationForMail($notification = null): ?string
+    {
+        // Sample Gmail addresses may belong to unrelated people.
+        return SamplePeople::number($this->email, $this->phone) === null ? $this->email : null;
+    }
+
+    public function sendEmailVerificationNotification(): void
+    {
+        if (in_array(config('mail.default'), ['log', 'array']) && ! app()->runningUnitTests()) {
+            abort(503);
+        }
+        $this->notify((new VerifyAccountEmail)->locale($this->locale)->afterCommit());
     }
 
     public function role()

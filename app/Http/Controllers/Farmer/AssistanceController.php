@@ -8,6 +8,7 @@ use App\Models\AssistanceApplication;
 use App\Models\AssistanceProgram;
 use App\Models\CropSeason;
 use App\Models\IncomeLossReport;
+use App\Services\AuditLogService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -110,6 +111,12 @@ class AssistanceController
     {
         Gate::authorize('view', $report);
 
-        return Storage::disk('local')->download($report->evidence_path);
+        $disk = Storage::disk('local');
+        abort_unless($report->evidence_path && $disk->exists($report->evidence_path), 404);
+        if (auth()->user()->role->name === 'admin') {
+            app(AuditLogService::class)->record('EvidenceDownloaded', $report->id, auth()->id());
+        }
+
+        return $disk->download($report->evidence_path, null, ['Cache-Control' => 'no-store, private']);
     }
 }

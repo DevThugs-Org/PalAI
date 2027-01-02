@@ -2,6 +2,7 @@
 
 return [
     'inference' => ['advisories_reviewed' => env('ADVISORIES_REVIEWED', false), 'url' => env('INFERENCE_URL'), 'token' => env('INFERENCE_TOKEN')],
+    'mapbox' => ['token' => env('MAPBOX_ACCESS_TOKEN')],
     'weather' => ['url' => env('WEATHER_URL'), 'token' => env('WEATHER_TOKEN')],
 
     /*

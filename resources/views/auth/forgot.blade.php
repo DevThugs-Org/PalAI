@@ -1,8 +1,10 @@
-@extends('layouts.base')
+@extends('layouts.auth')
+@section('title',__('auth.forgot'))
+@section('intro',__('auth.recover'))
 @section('content')
-<h1>{{__('auth.forgot')}}</h1><form method="post" action="{{route('password.email')}}">@csrf
-
-<label>{{__('auth.email')}}<input name="email" type="email" required></label>
-<button>{{__('auth.forgot')}}</button></form>
-
+<form method="post" action="{{route('password.email')}}">@csrf
+    <x-auth.field name="email" type="email" autocomplete="email"/>
+    <x-auth.submit>{{__('auth.send')}}</x-auth.submit>
+</form>
+<p class="secondary"><a href="{{route('login')}}">{{__('auth.login')}}</a></p>
 @endsection

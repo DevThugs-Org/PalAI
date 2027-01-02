@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Services\ReportService;
-use Illuminate\Http\Request;
+use App\Services\AdminOverviewService;
 
 class DashboardController
 {
-    public function index(Request $request, ReportService $reports)
+    public function index(AdminOverviewService $overview)
     {
-        return view('admin.dashboard', ['counts' => $reports->dashboard($request->user())]);
+        return view('admin.dashboard', $overview->summary());
     }
 }

@@ -86,6 +86,17 @@ class FarmingTest extends TestCase
         $this->assertFalse($o->can('view', $f));
     }
 
+    public function test_plots_cannot_change_during_review(): void
+    {
+        $this->withoutVite();
+        $farm = Farm::factory()->create();
+        $url = "/farmer/farms/$farm->id/plots";
+        $farm->submit();
+        $this->actingAs($farm->user)->post($url, ['name' => 'Late', 'area_ha' => '0.01'])->assertStatus(422);
+        $this->assertDatabaseCount('farm_plots', 0);
+        $this->get('/farmer/farms')->assertOk()->assertDontSee($url);
+    }
+
     public function test_polygon_area_and_containment(): void
     {
         $outer = ['type' => 'Polygon', 'coordinates' => [[[0, 0], [0.001, 0], [0.001, 0.001], [0, 0.001], [0, 0]]]];

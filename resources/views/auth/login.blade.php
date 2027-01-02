@@ -1,9 +1,15 @@
-@extends('layouts.base')
+@extends('layouts.auth')
+@section('title',__('auth.welcome'))
+@section('intro',__('auth.intro'))
 @section('content')
-<h1>{{__('auth.login')}}</h1><form method="post" action="{{route('login.store')}}">@csrf
-
-<label>{{__('auth.email')}}<input name="email" type="email" required></label>
-<label>{{__('auth.password')}}<input name="password" type="password" required></label>
-<button>{{__('auth.login')}}</button></form>
-<a href="{{route('password.request')}}">{{__('auth.forgot')}}</a>
+<form method="post" action="{{route('login.store')}}">@csrf
+    <x-auth.field name="email" type="email" autocomplete="username"/>
+    <x-auth.field name="password" type="password" autocomplete="current-password"/>
+    <div class="options">
+        <label><input type="checkbox" name="remember" value="1"> {{__('auth.remember')}}<small>{{__('auth.private')}}</small></label>
+        <a href="{{route('password.request')}}">{{__('auth.forgot')}}</a>
+    </div>
+    <x-auth.submit>{{__('auth.login')}}</x-auth.submit>
+</form>
+<p class="secondary">{{__('auth.new')}} <a href="{{route('register')}}">{{__('auth.signup')}}</a></p>
 @endsection

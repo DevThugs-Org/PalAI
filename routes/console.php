@@ -2,6 +2,7 @@
 
 use App\Models\Role;
 use App\Models\User;
+use App\Services\SampleData;
 use App\Services\SubscriptionBillingService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -23,3 +24,28 @@ Artisan::command('palai:admin {email}', function () {
     });
     $this->info('Administrator created.');
 });
+
+Artisan::command('palai:remove-samples', function (SampleData $samples) {
+    if (! $counts = $samples->counts()) {
+        $this->info('There is no sample data.');
+
+        return 0;
+    }
+    $this->table(['Sample records', 'Count'], collect($counts)->map(fn ($count, $table) => [str_replace('_', ' ', $table), $count])->values());
+    if (! $this->confirm('Permanently remove these sample records from '.DB::getDatabaseName().'?')) {
+        $this->info('Nothing was removed.');
+
+        return 0;
+    }
+    try {
+        $samples->remove();
+    } catch (RuntimeException $error) {
+        $this->error($error->getMessage());
+
+        return 1;
+    }
+    $this->info('Sample records removed.');
+
+    return 0;
+})->purpose('Remove the invented records added by SampleFarmerSeeder');
+Schedule::command('auth:clear-resets')->hourly();

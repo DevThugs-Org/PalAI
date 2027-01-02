@@ -3,6 +3,8 @@
 use App\Models\User;
 
 return [
+    'enroll' => env('PALAI_VERIFY_NEW_FARMERS', false),
+    'verification' => ['expire' => 60],
 
     /*
     |--------------------------------------------------------------------------

@@ -64,6 +64,7 @@ class Farm extends Model
     {
         DB::transaction(function () use ($data) {
             $farm = self::lockForUpdate()->findOrFail($this->id);
+            abort_if($farm->status === FarmStatus::Submitted, 422);
             abort_unless(PlotAreaRule::fits(new Area($farm->area_ha), $farm->plots->pluck('area_ha')->push($data['area_ha'])), 422);
             (new GeoService)->check($farm->boundary, [$data['boundary'] ?? null]);
             $farm->plots()->create($data);

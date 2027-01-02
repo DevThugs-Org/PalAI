@@ -1,39 +1,51 @@
 @extends('layouts.admin')
 @section('content')
-<h1>{{__('common.associations')}}</h1>
-<form method="post" action="{{route('admin.associations.store')}}">@csrf
-
-<label>{{__('common.name')}}<input name="name" type="text" required></label>
-<label>{{__('common.municipality')}}<input name="municipality" type="text" required></label>
-<label>{{__('common.province')}}<input name="province" type="text" required></label>
-<label>{{__('common.contact')}}<input name="contact" type="text" ></label>
-<button>{{__('common.save')}}</button></form>
-@foreach($items as $item)
-<article><h2>{{$item->name}} · {{$item->municipality}} · {{$item->members_count}}</h2>
-<details><summary>{{__('common.officer')}}</summary>
-<form method="post" action="{{route('admin.associations.officer',$item)}}">@csrf
-
-<label>{{__('common.name')}}<input name="name" type="text" required></label>
-<label>{{__('auth.email')}}<input name="email" type="email" required></label>
-<label>{{__('auth.password')}}<input name="password" type="password" minlength="10" required></label>
-<label>{{__('auth.password_confirmation')}}<input name="password_confirmation" type="password" minlength="10" required></label>
-<button>{{__('common.officer')}}</button></form>
-</details></article>
-@endforeach
-{{$items->links()}}
-<h2>{{__('common.subscription')}}</h2>
-@foreach($payments as $period)
-<article>{{$period->association->name}}
-<x-period :period="$period"/>
-@if($period->status->value==='pending')
-<form class="inline" method="post" action="{{route('admin.associations.confirm',$period)}}">@csrf
-
-<button>{{__('billing.confirm')}}</button></form>
+<x-admin.page-header :title="__('common.associations')" :purpose="__('admin.groups')">
+    <x-slot:action><x-admin.button variant="primary" icon="plus" :href="route('admin.associations.create')">{{ __('admin.new') }}</x-admin.button></x-slot:action>
+</x-admin.page-header>
+@php
+    $filtered = array_filter($filters,'filled');
+    $map = $points && \App\Services\AssociationMap::token();
+@endphp
+<x-admin.filters floating :values="$filters" :chips="[
+    'q'=>filled($filters['q']??null) ? __('common.search').': '.$filters['q'] : null,
+    'province'=>$filters['province']??null,
+]">
+    <div class="filter-grid">
+        <x-admin.field class="wide" name="q" type="search" maxlength="100" :label="__('admin.search_group')" :placeholder="__('admin.search_group')" :value="$filters['q']??''"/>
+        <x-admin.field name="province" type="select" :label="__('common.province')" :options="[''=>__('admin.all_provinces')]+$provinces" :value="$filters['province']??''"/>
+    </div>
+    <x-slot:side>
+        <strong class="total">{{ trans_choice('admin.group_count',$items->total(),['total'=>number_format($items->total())]) }}</strong>
+        @if($map)
+            <span class="segmented js-only" role="group" aria-label="{{ __('admin.map.layout') }}">
+                <button type="button" data-layout="cards" aria-pressed="true"><x-admin.icon name="cards" size="16"/>{{ __('admin.map.cards') }}</button>
+                <button type="button" data-layout="map" aria-pressed="false"><x-admin.icon name="map" size="16"/>{{ __('admin.map.title') }}</button>
+            </span>
+        @endif
+    </x-slot:side>
+</x-admin.filters>
+@if($items->isEmpty())
+    <x-admin.empty :icon="$filtered?'search':'associations'" :message="__($filtered?'admin.none':'admin.no_groups')">
+        @if($filtered)<x-admin.button :href="route('admin.associations.index')">{{ __('admin.clear') }}</x-admin.button>@endif
+    </x-admin.empty>
+@else
+<div data-layout-cards class="section">
+    <div class="associations">
+        @foreach($items as $item)
+            <x-admin.association-card :item="$item" :url="route('admin.associations.show',['association'=>$item]+$back)" :payment="$references[$item->payment_id ?? 0] ?? ''"/>
+        @endforeach
+    </div>
+    {{ $items->links('components.admin.pagination') }}
+</div>
+@if($map)
+    <section class="map-panel tall" data-layout-map aria-label="{{ __('admin.map.all') }}" hidden>
+        <p class="map-caption"><x-admin.icon name="associations" size="18"/>{{ __('admin.map.all') }}</p>
+        <div class="map-box" data-map-overview="associations"></div>
+        <x-admin.map-styles/>
+    </section>
+    <x-admin.map-data :points="$points"/>
+    <x-admin.map-dialog/>
 @endif
-<form class="inline" method="post" action="{{route('admin.associations.cancel',$period)}}">@csrf
-
-<button>{{__('billing.cancel')}}</button></form>
-</article>
-@endforeach
-{{$payments->links()}}
+@endif
 @endsection
